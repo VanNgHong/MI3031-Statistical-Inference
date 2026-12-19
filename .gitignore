@@ -1,0 +1,16 @@
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.pdf
+/.ipynb_checkpoints/
+/images/
+/uci.zip
+__pycache__/
+.venv/

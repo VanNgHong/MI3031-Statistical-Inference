@@ -1,0 +1,148 @@
+\chapter{So sánh và đánh giá các mô hình}
+\label{chap:so-sanh}
+\section{Tổng hợp kết quả}\label{sec:so-sanh-tong-hop-ket-qua}
+Chương~\ref{chap:hoi-quy-don} và Chương~\ref{chap:hoi-quy-boi} đã xây dựng bốn mô hình hồi quy tuyến tính để nghiên cứu mối quan hệ giữa mức tiết kiệm nhiên liệu của ô tô và các đặc điểm kỹ thuật của xe. Ba mô hình hồi quy đơn lần lượt sử dụng dung tích động cơ, công suất động cơ và khối lượng xe. Mô hình hồi quy bội sử dụng đồng thời khối lượng xe và công suất động cơ.
+
+Cả bốn mô hình đều sử dụng cùng biến phụ thuộc và cùng 392 quan sát sau khi loại bỏ 6 quan sát thiếu thông tin về công suất. Vì vậy, có thể so sánh trực tiếp mức độ phù hợp của các mô hình trên tập dữ liệu này.
+
+\textbf{a) Tổng hợp phương trình hồi quy}\par\nopagebreak[4]
+Gọi $Y$ là số dặm xe đi được với một gallon nhiên liệu (\texttt{mpg}). Các biến giải thích gồm dung tích động cơ $D$ (\texttt{displacement}, in$^3$), công suất động cơ $H$ (\texttt{horsepower}, hp) và khối lượng xe $W$ (\texttt{weight}, lb).
+
+\begin{table}[H]\centering\small
+\caption{Tổng hợp các phương trình hồi quy tuyến tính}\label{t:equations7}
+\begin{tabular}{cll}\toprule
+Mô hình & Biến độc lập & Phương trình hồi quy ước lượng\\\midrule
+1 & Dung tích & $\hat Y=35{,}120636-0{,}06005143D$\\
+2 & Công suất & $\hat Y=39{,}935861-0{,}15784473H$\\
+3 & Khối lượng & $\hat Y=46{,}216525-0{,}00764734W$\\
+4 & Khối lượng, công suất & $\hat Y=45{,}640211-0{,}00579416W-0{,}04730286H$\\\bottomrule
+\end{tabular}\end{table}
+Trong Bảng~\ref{t:equations7}, các hệ số góc đều mang dấu âm. Những xe có dung tích động cơ lớn hơn, công suất cao hơn hoặc khối lượng lớn hơn thường có giá trị \texttt{mpg} thấp hơn. Các xe này có xu hướng tiêu thụ nhiều nhiên liệu hơn trên cùng một quãng đường. Kết quả này phù hợp với chiều tương quan đã ghi nhận ở Chương~\ref{chap:tuong-quan}.
+
+\textbf{b) Các tiêu chí đánh giá mô hình}\par\nopagebreak[4]
+\textit{Tổng bình phương sai số} đo mức chênh lệch giữa các giá trị thực tế và giá trị ước lượng qua tổng các bình phương phần dư
+\[SSE=\sum_{i=1}^n(y_i-\hat y_i)^2.\]
+Trên cùng một mẫu và cùng biến phụ thuộc, $SSE$ càng nhỏ thì đường hồi quy hoặc mặt phẳng hồi quy càng sát với các quan sát theo tiêu chí bình phương nhỏ nhất.
+
+\textit{Ước lượng phương sai sai số} được tính bằng
+\[\hat\sigma^2=s^2=MSE=\frac{SSE}{n-p}.\]
+Trong đó, $n$ là số quan sát và $p$ là số hệ số cần ước lượng, kể cả hệ số tự do. Với ba mô hình đơn, $p=2$. Với mô hình bội có hai biến độc lập, $p=3$. Giá trị $MSE$ càng nhỏ thì độ phân tán của phần dư sau khi xét đến số bậc tự do càng thấp.
+
+\textit{Hệ số xác định} cho biết tỷ lệ biến thiên của biến phụ thuộc mà mô hình giải thích được
+\[R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}.\]
+Giá trị $R^2$ càng gần 1 thì mô hình giải thích được càng nhiều biến thiên của biến phụ thuộc trong mẫu.
+
+\textit{Hệ số xác định hiệu chỉnh} được tính theo công thức
+\[R_{\mathrm{adj}}^2=1-\frac{SSE/(n-p)}{SST/(n-1)}.\]
+Khi bổ sung biến độc lập vào mô hình hồi quy theo phương pháp bình phương nhỏ nhất trên cùng mẫu, $R^2$ tăng hoặc giữ nguyên, kể cả khi biến mới đóng góp rất ít. Vì vậy, khi so sánh các mô hình có số biến độc lập khác nhau, cần xét thêm $R_{\mathrm{adj}}^2$ để tính đến số tham số cần ước lượng.
+
+\textbf{c) Kết quả tính toán}\par\nopagebreak[4]
+Cả bốn mô hình có cùng tổng bình phương toàn phần $SST=23818{,}9935$. Chẳng hạn, với mô hình hồi quy đơn theo khối lượng xe, $n=392$, $p=2$ và $SSE=7321{,}2337$. Khi đó,
+\[R_{\mathrm{adj}}^2=1-\frac{7321{,}2337/390}{23818{,}9935/391}\approx 0{,}6918.\]
+Tính tương tự cho các mô hình còn lại, ta thu được Bảng~\ref{t:all}.
+\begin{table}[H]\centering\small
+\caption{So sánh các đại lượng đánh giá mô hình hồi quy}\label{t:all}
+\begin{tabular}{lrrrr}\toprule
+Đại lượng & Mô hình 1 & Mô hình 2 & Mô hình 3 & Mô hình 4\\\midrule
+Biến độc lập & $D$ & $H$ & $W$ & $W,H$\\
+$n$ &392&392&392&392\\
+$p$ &2&2&2&3\\
+$SSR$ &15440,1719&14433,0776&16497,7598&16825,1480\\
+$SSE$ &8378,8216&9385,9159&7321,2337&6993,8454\\
+$MSE$ &21,4842&24,0665&18,7724&17,9790\\
+$s$ &4,6351&4,9058&4,3327&4,2402\\
+$R^2$ &0,6482&0,6059&0,6926&0,7064\\
+$R_{\mathrm{adj}}^2$ &0,6473&0,6049&0,6918&0,7049\\\bottomrule
+\end{tabular}\end{table}
+Mô hình bội có $R^2$ và $R^2_{\mathrm{adj}}$ lớn nhất, đồng thời có $SSE$ và $MSE$ nhỏ nhất. Trong ba mô hình đơn, mô hình theo khối lượng xe phù hợp nhất với dữ liệu theo các tiêu chí trên, nhất quán với mục~\ref{sec:so-sanh-don}.
+
+\textbf{d) Tổng hợp kết quả kiểm định sự có ý nghĩa của hồi quy}\par\nopagebreak[4]
+Ở mức ý nghĩa $\alpha=0{,}05$, với mỗi mô hình đơn, xét cặp giả thuyết
+\[H_0:\beta_1=0,\qquad H_1:\beta_1\ne0.\]
+Với mô hình bội có hai biến độc lập, xét cặp giả thuyết
+\[H_0:\beta_1=\beta_2=0,\qquad H_1:\text{Có ít nhất một }\beta_j\ne0,\quad j=1,2.\]
+\begin{table}[H]\centering\small
+\caption{Tổng hợp kết quả kiểm định sự có ý nghĩa của hồi quy}\label{t:global7}
+\begin{tabular}{ccrrl}\toprule
+Mô hình & Bậc tự do & $F_0$ & Giá trị tới hạn & Kết luận\\\midrule
+1 & $(1,390)$ &718,6771&3,8654&Bác bỏ $H_0$\\
+2 & $(1,390)$ &599,7177&3,8654&Bác bỏ $H_0$\\
+3 & $(1,390)$ &878,8309&3,8654&Bác bỏ $H_0$\\
+4 & $(2,389)$ &467,9102&3,0189&Bác bỏ $H_0$\\\bottomrule
+\end{tabular}\end{table}
+Bảng~\ref{t:global7} cho thấy cả bốn giá trị $F_0$ đều vượt giá trị tới hạn tương ứng. Nếu các giả thiết kiểm định được thỏa mãn, cả bốn mô hình đều có ý nghĩa thống kê ở mức 5\%. Do số bậc tự do khác nhau, không nên xếp hạng mô hình đơn và mô hình bội theo độ lớn của $F_0$. Việc lựa chọn mô hình còn cần xét khả năng giải thích biến thiên của $Y$ và độ phân tán của phần dư.
+
+\section{Phân tích sự khác biệt giữa các mô hình}\label{sec:so-sanh-phan-tich-su-khac-biet-giua-cac-mo-hinh}
+\textbf{a) So sánh các mô hình hồi quy tuyến tính đơn}\par\nopagebreak[4]
+Mô hình theo dung tích động cơ có $R_1^2=0{,}6482$. Như vậy, mối quan hệ tuyến tính với dung tích động cơ giải thích được khoảng 64,82\% sự biến thiên của mức tiết kiệm nhiên liệu trong mẫu.
+
+Với công suất động cơ, $R_2^2=0{,}6059$. Tỷ lệ biến thiên được giải thích là 60,59\%, thấp nhất trong ba mô hình đơn.
+
+Với khối lượng xe, $R_3^2=0{,}6926$. Mô hình giải thích được khoảng 69,26\% sự biến thiên của mức tiết kiệm nhiên liệu. Cả $SSE=7321{,}2337$ và $MSE=18{,}7724$ đều thấp hơn ở hai mô hình đơn còn lại.
+
+Theo hệ số xác định, thứ tự mức độ phù hợp của ba mô hình đơn là
+\[\boxed{R^2_{\mathrm{weight}}>R^2_{\mathrm{displacement}}>R^2_{\mathrm{horsepower}}}.\]
+Kết quả này phù hợp với Chương~\ref{chap:tuong-quan}. Trong ba thông số kỹ thuật, khối lượng xe có hệ số tương quan tuyến tính với mức tiết kiệm nhiên liệu lớn nhất về giá trị tuyệt đối.
+
+\textbf{b) So sánh mô hình hồi quy tuyến tính đơn và hồi quy tuyến tính bội}\par\nopagebreak[4]
+Để đánh giá phần đóng góp thêm của công suất động cơ khi đã biết khối lượng xe, xét hai phương trình
+\[\begin{aligned}
+\hat Y_3&=46{,}216525-0{,}00764734W,\\
+\hat Y_4&=45{,}640211-0{,}00579416W-0{,}04730286H.
+\end{aligned}\]
+Khi bổ sung công suất động cơ, hệ số xác định tăng một lượng
+\[\Delta R^2=R_4^2-R_3^2\approx 0{,}013745.\]
+Như vậy, mô hình giải thích thêm khoảng 1,37 điểm phần trăm sự biến thiên của mức tiết kiệm nhiên liệu. Hệ số xác định hiệu chỉnh cũng tăng
+\[\Delta R_{\mathrm{adj}}^2=R_{\mathrm{adj},4}^2-R_{\mathrm{adj},3}^2\approx 0{,}013023.\]
+Mức tăng khoảng 1,30 điểm phần trăm cho thấy độ phù hợp vẫn được cải thiện sau khi tính đến việc ước lượng thêm một hệ số hồi quy.
+
+Tổng bình phương sai số giảm một lượng
+\[\Delta SSE=SSE_3-SSE_4=7321{,}2337-6993{,}8454\approx327{,}3883.\]
+Như trình bày trong Bảng~\ref{t:change7}, ước lượng phương sai sai số cũng giảm từ 18,7724 xuống 17,9790.
+\begin{table}[H]\centering\small
+\caption{Mức độ thay đổi khi bổ sung biến công suất động cơ}\label{t:change7}
+\begin{tabular}{lrrl}\toprule
+Đại lượng & Hồi quy đơn & Hồi quy bội & Mức thay đổi\\\midrule
+$R^2$&0,692630&0,706375&Tăng 0,013745\\
+$R_{\mathrm{adj}}^2$&0,691842&0,704866&Tăng 0,013023\\
+$SSE$&7321,2337&6993,8454&Giảm 327,3883\\
+$MSE$&18,7724&17,9790&Giảm 0,7934\\
+$s$&4,3327&4,2402&Giảm 0,0925\\\bottomrule
+\end{tabular}\par
+\textit{Các mức thay đổi được tính từ số liệu chưa làm tròn.}
+\end{table}
+Kết quả kiểm định hệ số hồi quy của công suất động cơ ở Chương~\ref{chap:hoi-quy-boi} cho thấy
+\[|t_0|=4{,}2673>1{,}9661.\]
+Nếu các giả thiết kiểm định được thỏa mãn, ở mức ý nghĩa 5\%, có đủ cơ sở để kết luận hệ số của công suất động cơ khác 0 khi mô hình đã có khối lượng xe. Tuy vậy, phần biến thiên được giải thích thêm tương đối nhỏ so với phần mà riêng khối lượng xe đã giải thích được.
+
+\textbf{c) So sánh ý nghĩa của các hệ số hồi quy}\par\nopagebreak[4]
+Trong mô hình đơn theo khối lượng xe, hệ số góc bằng $-0{,}00764734$. Khi khối lượng tăng 100 lb, mức tiết kiệm nhiên liệu trung bình theo mô hình giảm khoảng
+\[100\times 0{,}00764734\approx0{,}7647\ \text{mpg}.\]
+Trong mô hình bội, hệ số của khối lượng xe bằng $-0{,}00579416$. Khi so sánh hai xe có cùng công suất động cơ và chênh nhau 100 lb, xe nặng hơn có mức tiết kiệm nhiên liệu trung bình thấp hơn khoảng
+\[100\times 0{,}00579416\approx 0{,}5794\ \text{mpg}.\]
+Tương tự, trong mô hình đơn theo công suất, khi công suất tăng 10 hp, mức tiết kiệm nhiên liệu trung bình theo mô hình giảm khoảng
+\[10\times0{,}15784473\approx1{,}5784\ \text{mpg}.\]
+Trong mô hình bội, khi công suất tăng 10 hp và khối lượng xe được giữ nguyên, mức giảm ước lượng là
+\[10\times 0{,}04730286\approx 0{,}4730\ \text{mpg}.\]
+Sự khác biệt giữa các hệ số có thể giải thích một phần qua mối liên hệ giữa hai thông số. Mục~\ref{sec:rwh} cho thấy khối lượng và công suất động cơ có tương quan thuận mạnh ($r_{W,H}\approx0{,}8645$). Trong mô hình đơn, hệ số góc mô tả mối quan hệ giữa từng thông số và mức tiết kiệm nhiên liệu khi chưa xét đến thông số còn lại. Trong mô hình bội, mỗi hệ số cho biết mức thay đổi trung bình của biến phụ thuộc khi một thông số thay đổi và thông số kia được giữ nguyên.
+
+\textbf{d) So sánh thông qua kết quả phân tích phần dư}\par\nopagebreak[4]
+Theo mục~\ref{sec:hoi-quy-don-nhan-xet-cac-gia-thiet-hoi-quy}, tỷ lệ phần dư chuẩn hóa nằm trong khoảng $(-2;2)$ lần lượt là $96{,}17\%$, $95{,}92\%$ và $95{,}15\%$ ở ba mô hình đơn theo dung tích, công suất và khối lượng. Ở mô hình bội, tỷ lệ này là $95{,}66\%$ (mục~\ref{sec:hoi-quy-boi-danh-gia-cac-gia-thiet-hoi-quy}). Cả bốn tỷ lệ đều gần $95\%$ và các biểu đồ tần số đều cho thấy phần dư tập trung quanh 0. Những kết quả này bước đầu ủng hộ giả thiết sai số có phân phối xấp xỉ chuẩn ở cả bốn mô hình.
+
+Khi xét phần dư theo biến giải thích, các điểm vẫn tạo thành dạng cong, rõ nhất ở mô hình đơn theo công suất. Phần dư của xe nhẹ cũng phân tán rộng hơn so với xe nặng. Dù việc bổ sung công suất làm giảm tổng bình phương sai số, mô hình bội vẫn có dấu hiệu phi tuyến và phương sai thay đổi. Các biểu đồ cũng chưa đủ để khẳng định tính độc lập của sai số.
+
+\section{Lựa chọn mô hình phù hợp}\label{sec:so-sanh-lua-chon-mo-hinh-phu-hop}
+Việc lựa chọn mô hình phụ thuộc vào mức độ phù hợp với dữ liệu, ý nghĩa thống kê của các hệ số và mục đích sử dụng. Mô hình hồi quy bội theo khối lượng xe và công suất động cơ có các ưu điểm sau.
+\begin{itemize}
+\item Hệ số xác định $R^2=0{,}7064$ và hệ số xác định hiệu chỉnh $R_{\mathrm{adj}}^2=0{,}7049$ đều cao nhất trong bốn mô hình.
+\item Tổng bình phương sai số $SSE=6993{,}8454$ và ước lượng phương sai sai số $s^2=17{,}9790$ đều thấp nhất.
+\item Theo các kiểm định ở Chương~\ref{chap:hoi-quy-boi}, cả hai hệ số góc đều có ý nghĩa thống kê ở mức 5\% nếu các giả thiết kiểm định được thỏa mãn.
+\item Có thể xem xét mối liên hệ giữa từng thông số và mức tiết kiệm nhiên liệu khi giữ nguyên thông số còn lại.
+\end{itemize}
+Với mục tiêu mô tả dữ liệu hiện có, mô hình phù hợp nhất trong bốn mô hình đã khảo sát là
+\[\boxed{\widehat{\mathrm{mpg}}=45{,}640211-0{,}00579416\,\mathrm{weight}-0{,}04730286\,\mathrm{horsepower}}.\]
+Mô hình giải thích được khoảng 70,64\% sự biến thiên của mức tiết kiệm nhiên liệu trong mẫu. Khoảng 29,36\% còn lại có thể liên quan đến những đặc điểm khác của xe, dạng quan hệ chưa được mô tả đầy đủ hoặc các yếu tố ngẫu nhiên.
+
+Nếu chỉ biết khối lượng xe hoặc cần một mô hình đơn giản, mô hình đơn theo khối lượng xe là lựa chọn phù hợp. Mô hình này giải thích được khoảng 69,26\% sự biến thiên của mức tiết kiệm nhiên liệu, thấp hơn mô hình bội khoảng 1,37 điểm phần trăm theo số liệu chưa làm tròn.
+
+Cả bốn mô hình được so sánh trên chính 392 quan sát đã dùng để ước lượng các hệ số. Vì vậy, kết quả phản ánh độ phù hợp với mẫu hiện có. Khả năng dự đoán đối với xe ngoài mẫu chưa được kiểm chứng. Các mối liên hệ thống kê thu được cũng chưa đủ để khẳng định quan hệ nhân quả giữa các biến.

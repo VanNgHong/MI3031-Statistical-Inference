@@ -1,0 +1,150 @@
+\documentclass[11pt]{report}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+%setmainfont{Times New Roman}
+%\setmainfont{Latin Modern Roman}
+%\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+%\setmonofont{Latin Modern Mono Prop}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{Latin Modern Mono}}
+\usepackage{tikz}
+\IfFileExists{vietnamese.ldf}{
+    \usepackage[vietnamese]{babel}
+}{
+    \usepackage{babel}
+    \babelprovide[import,main]{vietnamese}
+}
+\usepackage[most]{tcolorbox}
+\usepackage{parskip}
+\usepackage{eso-pic}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{authblk}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usetikzlibrary{positioning, arrows.meta}
+
+% ============================================================
+% Cấu hình listings cho code Python
+% ============================================================
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=10pt,
+    xleftmargin=15pt,     
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=Python
+}
+\lstset{style=pythonstyle}
+
+\patchcmd{\tableofcontents}{\thispagestyle{plain}}{\thispagestyle{empty}}{}{}
+\usepackage[colorlinks=true, allcolors=blue, hypertexnames=false]{hyperref}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=2cm,marginparwidth=1.75cm,headheight=18pt]{geometry}
+
+% ============================================================
+\newcommand{\vekhung}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.5pt]
+            ([shift={(3.0cm,-2.0cm)}]current page.north west)
+            rectangle ([shift={(-2.0cm,2.0cm)}]current page.south east);
+        \draw[line width=0.5pt]
+            ([shift={(3.15cm,-2.15cm)}]current page.north west)
+            rectangle ([shift={(-2.15cm,2.15cm)}]current page.south east);
+    \end{tikzpicture}
+}
+
+% ============================================================
+\input{config}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize Khoa Toán - Tin | Đại học Bách khoa Hà Nội}
+\lfoot{\footnotesize \ReportShortTitle}
+\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
+% ============================================================
+
+% Tên các phần trong báo cáo
+\addto\captionsvietnamese{%
+    \renewcommand{\chaptername}{Chương}%
+    \renewcommand{\contentsname}{Mục lục}%
+    \renewcommand{\listfigurename}{Danh sách hình vẽ}%
+    \renewcommand{\listtablename}{Danh sách bảng}%
+}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+\begin{document}
+
+\input{frontmatter/cover}
+
+% Các trang đầu theo thứ tự mẫu báo cáo.
+\pagenumbering{roman}
+\pagestyle{empty}
+\makeatletter
+\let\ps@plain\ps@empty
+\makeatother
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách bảng}
+{\small\setlength{\parskip}{0pt}\listoftables}
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+
+\clearpage
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+\pagestyle{fancy}
+\pagenumbering{arabic}
+
+\input{chapters/00_mo_dau}
+\input{chapters/01_gioi_thieu_du_lieu}
+\input{chapters/02_phan_phoi_va_suy_luan}
+\input{chapters/03_phan_tich_tuong_quan}
+\input{chapters/04_hoi_quy_tuyen_tinh_don}
+\input{chapters/05_hoi_quy_tuyen_tinh_boi}
+\input{chapters/06_so_sanh_mo_hinh}
+\input{chapters/07_ket_luan}
+
+\input{frontmatter/tai_lieu_tham_khao}
+
+\end{document}

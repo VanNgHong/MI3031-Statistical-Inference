@@ -1,0 +1,441 @@
+\chapter{Hồi quy tuyến tính đơn}
+\label{chap:hoi-quy-don}
+
+\section{Mô hình và giả thiết hồi quy}\label{sec:hoi-quy-don-mo-hinh-va-gia-thiet-hoi-quy}
+Chương~\ref{chap:tuong-quan} cho thấy dung tích động cơ, công suất và khối lượng xe đều có tương quan âm với số dặm đi được trên một gallon nhiên liệu. Hồi quy tuyến tính đơn giúp ước tính giá trị trung bình của \texttt{mpg} thay đổi bao nhiêu khi từng thông số tăng một đơn vị.
+
+\textbf{a) Mô hình hồi quy tuyến tính đơn}\par\nopagebreak[4]
+Mô hình thống kê cho hồi quy tuyến tính đơn có dạng
+\[\boxed{Y=\beta_0+\beta_1x+\varepsilon}.\]
+Trong đó, $Y$ là biến phụ thuộc (biến phản ứng), $x$ là biến độc lập (biến giải thích), $\beta_0$ là hệ số chặn và $\beta_1$ là hệ số góc. Sai số ngẫu nhiên $\varepsilon$ đại diện cho các yếu tố ảnh hưởng đến $Y$ ngoài $x$. Hai hệ số chưa biết được ước lượng từ dữ liệu quan sát.
+
+\textbf{b) Giả thiết của mô hình}\par\nopagebreak[4]
+Giả sử các sai số ngẫu nhiên $\varepsilon_i$, $i=1,\ldots,n$, thỏa mãn ba điều kiện sau.
+\begin{enumerate}[nosep]
+\item Độc lập theo nghĩa xác suất.
+\item Có kỳ vọng bằng 0 và phương sai không đổi, tức $E(\varepsilon_i)=0$ và $V(\varepsilon_i)=\sigma^2$.
+\item Có phân phối chuẩn.
+\end{enumerate}
+Ký hiệu các điều kiện trên là $\varepsilon_i\sim\operatorname{NID}(0,\sigma^2)$. Giá trị $x$ được xem là cho trước và được đo với sai số không đáng kể. Với $E(\varepsilon\mid x)=0$, ta có
+\[E(Y\mid x)=E(\beta_0+\beta_1x+\varepsilon\mid x)=\beta_0+\beta_1x.\]
+Hàm hồi quy lý thuyết và phương sai có điều kiện lần lượt là
+\[\boxed{\mu_{Y\mid x}=\beta_0+\beta_1x},\qquad V(Y\mid x)=\sigma^2.\]
+Điều kiện phân phối chuẩn ở đây áp dụng cho sai số tại mỗi mức $x$ cho trước. Kết quả kiểm định phân phối của các biến giải thích ở Chương~\ref{chap:suy-luan} chưa cho biết phân phối của sai số.
+
+\textbf{c) Các mô hình hồi quy được xây dựng}\par\nopagebreak[4]
+Biến phản ứng $Y$ là số dặm xe đi được với một gallon nhiên liệu. Bảng~\ref{t:models5} trình bày ba mô hình trên cùng 392 xe.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Các mô hình hồi quy tuyến tính đơn}\label{t:models5}
+\begin{tabular}{@{}lrr@{}}\toprule
+Mô hình & Biến giải thích & Phương trình hồi quy tổng thể\\\midrule
+1&Dung tích động cơ&$Y=\beta_0+\beta_1D+\varepsilon$\\
+2&Công suất động cơ&$Y=\beta_0+\beta_1H+\varepsilon$\\
+3&Khối lượng xe&$Y=\beta_0+\beta_1W+\varepsilon$\\
+\bottomrule\end{tabular}\end{table}
+
+Mỗi mô hình có một cặp hệ số riêng. Cùng một ký hiệu $\beta_0,\beta_1$ được dùng để trình bày cách tính chung.
+
+\section{Ước lượng tham số bằng phương pháp bình phương nhỏ nhất}\label{sec:hoi-quy-don-uoc-luong-tham-so-bang-phuong-phap-binh-phuong-nho-nhat}
+\subsection{Ước lượng các hệ số hồi quy}\label{sec:hoi-quy-don-uoc-luong-cac-he-so-hoi-quy}
+\textbf{a) Cơ sở lý thuyết}\par\nopagebreak[4]
+Với $n$ cặp quan sát $(x_i,y_i)$, xét mô hình $Y_i=\beta_0+\beta_1x_i+\varepsilon_i$. Đặt
+\[L(\beta_0,\beta_1)=\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)^2.\]
+Ước lượng bình phương nhỏ nhất $\hat\beta_0,\hat\beta_1$ thỏa mãn
+\[L(\hat\beta_0,\hat\beta_1)=\min_{\beta_0,\beta_1}L(\beta_0,\beta_1).\]
+Cho các đạo hàm riêng theo $\beta_0,\beta_1$ bằng 0, thu được
+\[\begin{cases}
+\sum_{i=1}^n(y_i-\hat\beta_0-\hat\beta_1x_i)=0,\\
+\sum_{i=1}^n x_i(y_i-\hat\beta_0-\hat\beta_1x_i)=0.
+\end{cases}\]
+Sắp xếp các số hạng, ta có hệ phương trình chuẩn
+\[\begin{cases}
+n\hat\beta_0+\hat\beta_1\sum x_i=\sum y_i,\\
+\hat\beta_0\sum x_i+\hat\beta_1\sum x_i^2=\sum x_i y_i.
+\end{cases}\]
+Với $S_{xx}>0$, nghiệm của hệ là
+\[\boxed{\hat\beta_0=\bar y-\hat\beta_1\bar x},\qquad \boxed{\hat\beta_1=\frac{S_{xy}}{S_{xx}}},\]
+trong đó các tổng lấy từ $i=1$ đến $n$ và
+\[S_{xx}=\sum x_i^2-\frac1n\left(\sum x_i\right)^2,\qquad
+S_{xy}=\sum x_i y_i-\frac1n\left(\sum x_i\right)\left(\sum y_i\right).\]
+
+\textbf{b) Áp dụng vào dữ liệu}\par\nopagebreak[4]
+Xét chi tiết mô hình theo khối lượng xe. Từ 392 quan sát, ta có
+\[\begin{aligned}
+\sum x_i&=1167213,&\sum y_i&=9190{,}8,\\
+\sum x_i^2&=3757575489,&\sum x_iy_i&=25209061{,}4.
+\end{aligned}\]
+Trung bình mẫu của hai biến lần lượt là
+\[\bar x=\frac{1167213}{392}\approx2977{,}5842,\qquad
+\bar y=\frac{9190{,}8}{392}\approx23{,}4459.\]
+Từ đó, tính các tổng độ lệch và hai hệ số hồi quy
+\[\begin{aligned}
+S_{xx}&=3757575489-\frac{1167213^2}{392}\approx282100521{,}2219,\\
+S_{xy}&=25209061{,}4-\frac{1167213\times9190{,}8}{392}\approx-2157319{,}3153,\\
+\hat\beta_1&=\frac{S_{xy}}{S_{xx}}\approx\frac{-2157319{,}3153}{282100521{,}2219}\approx-0{,}00764734,\\
+\hat\beta_0&=\bar y-\hat\beta_1\bar x\approx23{,}4459-(-0{,}00764734)\times2977{,}5842\\
+&\approx46{,}216525.
+\end{aligned}\]
+Bảng~\ref{t:s} tổng hợp kết quả tính tương tự cho cả ba mô hình. Các phép tính sử dụng số liệu chưa làm tròn.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Kết quả ước lượng các hệ số hồi quy}\label{t:s}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Đại lượng & Dung tích & Công suất & Khối lượng\\\midrule
+$\bar x$&$194{,}4120$&$104{,}4694$&$2977{,}5842$\\
+$\bar y$&$23{,}4459$&$23{,}4459$&$23{,}4459$\\
+$S_{xx}$&$4281593{,}7136$&$579293{,}6327$&$282100521{,}2219$\\
+$S_{xy}$&$-257115{,}8158$&$-91438{,}4490$&$-2157319{,}3153$\\
+$\hat\beta_0$&$35{,}120636$&$39{,}935861$&$46{,}216525$\\
+$\hat\beta_1$&$-0{,}060051$&$-0{,}157845$&$-0{,}007647$\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Phương trình và đường hồi quy thực nghiệm}\label{sec:hoi-quy-don-phuong-trinh-va-duong-hoi-quy-thuc-nghiem}
+Thay các hệ số trong Bảng~\ref{t:s} vào $\hat y=\hat\beta_0+\hat\beta_1x$ thu được
+\[\begin{aligned}
+\text{Dung tích động cơ:}\quad &\hat y=35{,}120636-0{,}060051D,\\
+\text{Công suất động cơ:}\quad &\hat y=39{,}935861-0{,}157845H,\\
+\text{Khối lượng xe:}\quad &\hat y=46{,}216525-0{,}007647W.
+\end{aligned}\]
+Hình~\ref{f:lines} biểu diễn từng đường hồi quy cùng các điểm quan sát.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{images/lines.png}\caption{Đường hồi quy thực nghiệm của ba mô hình hồi quy tuyến tính đơn}\label{f:lines}\end{figure}
+
+Cả ba đường đều đi xuống từ trái sang phải, phù hợp với dấu âm của các hệ số tương quan. Ở vùng công suất lớn, nhiều điểm nằm phía trên đường hồi quy. Tại đây, mô hình thường ước lượng thấp hơn giá trị thực tế.
+
+\subsection{Nhận xét ý nghĩa của các hệ số}\label{sec:hoi-quy-don-nhan-xet-y-nghia-cua-cac-he-so}
+Hệ số góc cho biết mức thay đổi của trung bình ước lượng của biến phản ứng khi biến giải thích tăng một đơn vị.
+\begin{itemize}[nosep]
+\item Khi dung tích động cơ tăng 1 in$^3$, giá trị trung bình ước lượng giảm 0,0601 mpg.
+\item Khi công suất tăng 1 hp, giá trị trung bình ước lượng giảm 0,1578 mpg.
+\item Khi khối lượng tăng 100 lb, mức giảm ước lượng là $100\times0{,}00764734\approx0{,}7647$ mpg.
+\end{itemize}
+Hệ số chặn biểu thị giá trị trung bình ước lượng khi biến giải thích bằng 0. Mốc này nằm ngoài phạm vi quan sát của cả ba biến nên ít có ý nghĩa thực tế.
+
+\section{Ước lượng phương sai sai số và sai số chuẩn}\label{sec:hoi-quy-don-uoc-luong-phuong-sai-sai-so-va-sai-so-chuan}
+\subsection{Tính các tổng bình phương}\label{sec:hoi-quy-don-tinh-cac-tong-binh-phuong}
+Tổng bình phương toàn phần đo mức biến thiên của các giá trị quan sát quanh trung bình mẫu. Tổng bình phương hồi quy đo phần biến thiên được đường hồi quy giải thích. Tổng bình phương sai số đo phần còn lại.
+\[\begin{aligned}
+SST&=\sum_{i=1}^n(y_i-\bar y)^2=\sum_{i=1}^n y_i^2-\frac1n\left(\sum_{i=1}^n y_i\right)^2,\\
+SSR&=\sum_{i=1}^n(\hat y_i-\bar y)^2=\hat\beta_1S_{xy},\\
+SSE&=\sum_{i=1}^n(y_i-\hat y_i)^2.
+\end{aligned}\]
+Từ $SST=SSR+SSE$, suy ra $SSE=SST-\hat\beta_1S_{xy}$. Với khối lượng xe,
+\[\begin{aligned}
+SST&\approx23818{,}9935,\\
+SSR&\approx(-0{,}00764734254)(-2157319{,}3153)\approx16497{,}7598,\\
+SSE&\approx23818{,}9935-16497{,}7598=7321{,}2337.
+\end{aligned}\]
+Bảng~\ref{t:ss5} cho thấy cách phân chia biến thiên trong từng mô hình.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Các tổng bình phương của ba mô hình hồi quy}\label{t:ss5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mô hình & $SST$ & $SSR$ & $SSE$\\\midrule
+Dung tích&$23818{,}9935$&$15440{,}1719$&$8378{,}8216$\\
+Công suất&$23818{,}9935$&$14433{,}0776$&$9385{,}9159$\\
+Khối lượng&$23818{,}9935$&$16497{,}7598$&$7321{,}2337$\\
+\bottomrule\end{tabular}\end{table}
+
+Cả ba mô hình có cùng $SST$ vì dùng cùng biến phản ứng trên cùng tập xe. Mô hình theo khối lượng có $SSE$ nhỏ nhất.
+
+\subsection{Ước lượng phương sai sai số}\label{sec:hoi-quy-don-uoc-luong-phuong-sai-sai-so}
+Khi các giả thiết hồi quy được thỏa mãn, một ước lượng không chệch của $\sigma^2$ là
+\[\boxed{s^2=\frac{SSE}{n-2}=\frac{\sum_{i=1}^n(y_i-\hat y_i)^2}{n-2}}.\]
+Sai số chuẩn của hàm hồi quy $s=\sqrt{s^2}$ phản ánh mức phân tán của dữ liệu quanh đường hồi quy. Với mô hình theo khối lượng xe,
+\[s^2\approx\frac{7321{,}2337}{392-2}\approx18{,}7724\ \text{mpg}^2,\quad
+s\approx\sqrt{18{,}7724}\approx4{,}3327\ \text{mpg}.\]
+Bảng~\ref{t:var5} so sánh các ước lượng trên cùng 390 bậc tự do.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Ước lượng phương sai sai số và sai số chuẩn của hàm hồi quy}\label{t:var5}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Mô hình & $SSE$ & Bậc tự do & $s^2$ & $s$\\\midrule
+Dung tích&$8378{,}8216$&390&$21{,}4842$&$4{,}6351$\\
+Công suất&$9385{,}9159$&390&$24{,}0665$&$4{,}9058$\\
+Khối lượng&$7321{,}2337$&390&$18{,}7724$&$4{,}3327$\\
+\bottomrule\end{tabular}\end{table}
+
+Mức phân tán quanh đường hồi quy thấp nhất ở mô hình theo khối lượng và cao nhất ở mô hình theo công suất.
+
+\subsection{Tính sai số chuẩn của các hệ số hồi quy}\label{sec:hoi-quy-don-tinh-sai-so-chuan-cua-cac-he-so-hoi-quy}
+Sai số chuẩn ước lượng của hệ số góc và hệ số chặn lần lượt là
+\[se(\hat\beta_1)=\frac{s}{\sqrt{S_{xx}}},\qquad
+se(\hat\beta_0)=s\sqrt{\frac1n+\frac{\bar x^2}{S_{xx}}}.\]
+Với khối lượng xe, thay các giá trị vào công thức trên được
+\[\begin{aligned}
+se(\hat\beta_1)&\approx\frac{4{,}3327}{\sqrt{282100521{,}2219}}\approx0{,}00025796,\\
+se(\hat\beta_0)&\approx4{,}3327\sqrt{\frac1{392}+\frac{2977{,}5842^2}{282100521{,}2219}}\approx0{,}798672.
+\end{aligned}\]
+Bảng~\ref{t:se5} cung cấp sai số chuẩn dùng để kiểm định và xây dựng khoảng tin cậy cho từng hệ số.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Sai số chuẩn của các hệ số hồi quy}\label{t:se5}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Mô hình & $\hat\beta_0$ & $se(\hat\beta_0)$ & $\hat\beta_1$ & $se(\hat\beta_1)$\\\midrule
+Dung tích&$35{,}120636$&$0{,}494428$&$-0{,}060051$&$0{,}002240$\\
+Công suất&$39{,}935861$&$0{,}717499$&$-0{,}157845$&$0{,}006446$\\
+Khối lượng&$46{,}216525$&$0{,}798672$&$-0{,}007647$&$0{,}000258$\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Đánh giá tính đủ của mô hình hồi quy}\label{sec:hoi-quy-don-danh-gia-tinh-du-cua-mo-hinh-hoi-quy}
+\subsection{Phân tích phần dư}\label{sec:hoi-quy-don-phan-tich-phan-du}
+Phần dư $e_i=y_i-\hat y_i$ là chênh lệch giữa giá trị thực tế và giá trị ước lượng của quan sát thứ $i$. Phân tích phần dư giúp xem xét dạng mô hình, tính ổn định của phương sai và mức độ phù hợp với giả thiết chuẩn của sai số.
+
+Xe đầu tiên có $x_1=3504$ lb và $y_1=18$ mpg. Theo mô hình khối lượng,
+\[\begin{aligned}
+\hat y_1&=\hat\beta_0+\hat\beta_1x_1\approx46{,}216525-0{,}00764734\times3504\approx19{,}4202,\\
+e_1&\approx18-19{,}4202=-1{,}4202\ \text{mpg}.
+\end{aligned}\]
+Chuẩn hóa phần dư theo công thức $d_i=e_i/s$, ta được
+\[d_1\approx\frac{-1{,}4202}{4{,}3327}\approx-0{,}3278.\]
+Nếu sai số có phân phối chuẩn, dự kiến khoảng $95\%$ phần dư chuẩn hóa nằm trong $(-2;2)$. Với từng mô hình, xét biểu đồ tần số của $d_i$ và hai đồ thị của $d_i$ theo $\hat y_i$ và theo $x_i$.
+
+\textbf{a) Mô hình theo dung tích động cơ}\par\nopagebreak[4]
+Hình~\ref{f:displacement} cho thấy phần lớn phần dư tập trung gần 0 nhưng vẫn có một số giá trị dương lớn.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{images/displacement.png}\caption{Phân tích phần dư của mô hình theo dung tích động cơ}\label{f:displacement}\end{figure}
+
+Các điểm tạo thành dải đứng ở những mức dung tích thường gặp. Phần dư phân tán rộng ở vùng dung tích nhỏ, thường âm ở vùng giữa và dương ở hai đầu. Đường thẳng có thể chưa mô tả đầy đủ mối liên hệ giữa hai biến.
+
+\textbf{b) Mô hình theo công suất động cơ}\par\nopagebreak[4]
+Hình~\ref{f:horsepower} cho thấy xu hướng hình chữ U khá rõ.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{images/horsepower.png}\caption{Phân tích phần dư của mô hình theo công suất động cơ}\label{f:horsepower}\end{figure}
+
+Nhiều phần dư dương ở vùng công suất thấp và cao, trong khi phần dư thường âm ở vùng giữa. Đường hồi quy có xu hướng ước lượng thấp ở hai đầu và cao ở vùng giữa, cho thấy dấu hiệu phi tuyến.
+
+\textbf{c) Mô hình theo khối lượng xe}\par\nopagebreak[4]
+Hình~\ref{f:weight} cho thấy các điểm vẫn tạo thành một đường cong nhẹ.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{images/weight.png}\caption{Phân tích phần dư của mô hình theo khối lượng xe}\label{f:weight}\end{figure}
+
+Phần dư phân tán rộng ở vùng xe nhẹ và có xu hướng thu hẹp khi khối lượng tăng. Dù có $SSE$ nhỏ nhất, mô hình vẫn có dấu hiệu phi tuyến và phương sai thay đổi.
+
+\subsection{Nhận xét các giả thiết hồi quy}\label{sec:hoi-quy-don-nhan-xet-cac-gia-thiet-hoi-quy}
+Bảng~\ref{t:res5} tổng hợp số phần dư chuẩn hóa nằm trong và ngoài khoảng $(-2;2)$.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Kết quả khảo sát phần dư chuẩn hóa}\label{t:res5}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Mô hình & Tổng số & $\lvert d_i\rvert<2$ & $\lvert d_i\rvert\ge2$ & Tỷ lệ trong khoảng\\\midrule
+Dung tích&392&377&15&$96{,}17$\%\\
+Công suất&392&376&16&$95{,}92$\%\\
+Khối lượng&392&373&19&$95{,}15$\%\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Phân phối của sai số.} Tỷ lệ phần dư chuẩn hóa nằm trong khoảng $(-2;2)$ lần lượt là $96{,}17\%$ ở mô hình theo dung tích, $95{,}92\%$ ở mô hình theo công suất và $95{,}15\%$ ở mô hình theo khối lượng. Cả ba tỷ lệ đều gần mức $95\%$ dự kiến khi sai số có phân phối chuẩn. Các biểu đồ tần số cũng cho thấy phần dư tập trung quanh 0, dù còn bất đối xứng và có một số giá trị lớn. Những kết quả này bước đầu ủng hộ giả thiết sai số có phân phối xấp xỉ chuẩn ở cả ba mô hình.
+
+\textbf{Phương sai của sai số.} Độ phân tán thay đổi theo biến giải thích và giá trị ước lượng, nên giả thiết phương sai không đổi cần được xem xét thận trọng.
+
+\textbf{Tính độc lập.} Dữ liệu chưa cung cấp đầy đủ trình tự đo để đánh giá tính độc lập của các sai số.
+
+\textbf{Tính đủ của mô hình.} Độ cong rõ nhất ở mô hình công suất. Tất cả các quan sát có $\lvert d_i\rvert\ge2$ vẫn được giữ lại. Các quyết định kiểm định, khoảng tin cậy và khoảng dự đoán sau đây chỉ có ý nghĩa suy luận khi các giả thiết hồi quy tương ứng được thỏa mãn.
+
+\section{Kiểm định ý nghĩa hồi quy bằng ba phương pháp}\label{sec:hoi-quy-don-kiem-dinh-y-nghia-hoi-quy-bang-ba-phuong-phap}
+Ở mục~\ref{sec:tuong-quan-kiem-dinh-gia-thuyet-ve-he-so-tuong-quan}, kiểm định về $\rho$ đòi hỏi giả thiết chuẩn hai chiều của $(X,Y)$. Khi kiểm định hệ số góc $\beta_1$ ở đây, ta xét $Y$ tại các giá trị $x$ cho trước. Biến $X$ không cần có phân phối chuẩn. Các kết luận dưới đây phụ thuộc vào giả thiết về dạng tuyến tính, tính độc lập, phân phối chuẩn và phương sai không đổi của sai số.
+
+\subsection{Kiểm định Student}\label{sec:hoi-quy-don-kiem-dinh-student}
+\textbf{Bước 1. Xác định cặp giả thuyết}\par\nopagebreak[4]
+Với mỗi mô hình, xét $H_0:\beta_1=0$ và $H_1:\beta_1\ne0$ ở mức ý nghĩa $\alpha=0{,}05$.
+
+\textbf{Bước 2. Lựa chọn tiêu chuẩn kiểm định}\par\nopagebreak[4]
+Gọi $B_1$ là ước lượng ngẫu nhiên của hệ số góc và $S$ là sai số chuẩn của hàm hồi quy trước khi quan sát mẫu. Dưới $H_0$ và các giả thiết hồi quy,
+\[T_0=\frac{B_1}{S/\sqrt{S_{xx}}}\sim t(n-2).\]
+
+\textbf{Bước 3. Tính giá trị quan sát}\par\nopagebreak[4]
+Với mô hình khối lượng xe,
+\[t_0=\frac{\hat\beta_1}{s/\sqrt{S_{xx}}}=\frac{\hat\beta_1}{se(\hat\beta_1)}
+\approx\frac{-0{,}00764734254}{0{,}00025796328}\approx-29{,}6451.\]
+
+\textbf{Bước 4. Xác định miền bác bỏ}\par\nopagebreak[4]
+Vì $t_{0{,}025;390}\approx1{,}9661$, miền bác bỏ là
+\[W_\alpha=\{t_0:\lvert t_0\rvert>t_{\alpha/2,n-2}\}
+=(-\infty;-1{,}9661)\cup(1{,}9661;+\infty).\]
+
+\textbf{Bước 5. So sánh và kết luận}\par\nopagebreak[4]
+Với khối lượng, $\lvert t_0\rvert=29{,}6451>1{,}9661$ nên bác bỏ $H_0$ nếu đủ điều kiện. Bảng~\ref{t:t5} cho thấy kết quả của từng mô hình.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Kiểm định ý nghĩa hồi quy bằng phương pháp Student}\label{t:t5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mô hình & $t_0$ & $t_{0{,}025;390}$ & Quyết định có điều kiện\\\midrule
+Dung tích&$-26{,}8082$&$1{,}9661$&Bác bỏ $H_0$\\
+Công suất&$-24{,}4891$&$1{,}9661$&Bác bỏ $H_0$\\
+Khối lượng&$-29{,}6451$&$1{,}9661$&Bác bỏ $H_0$\\
+\bottomrule\end{tabular}\end{table}
+
+Cả ba giá trị quan sát đều nằm trong miền bác bỏ.
+
+\subsection{Kiểm định bằng khoảng tin cậy}\label{sec:hoi-quy-don-kiem-dinh-bang-khoang-tin-cay}
+Xét $H_0:\beta_1=0$ và $H_1:\beta_1\ne0$. Khi các giả thiết được thỏa mãn, khoảng tin cậy đối xứng $100(1-\alpha)\%$ cho hệ số góc là
+\[\hat\beta_1-t_{\alpha/2,n-2}\sqrt{\frac{s^2}{S_{xx}}}<\beta_1<
+\hat\beta_1+t_{\alpha/2,n-2}\sqrt{\frac{s^2}{S_{xx}}}.\]
+Ở mức ý nghĩa $5\%$, bác bỏ $H_0$ nếu khoảng tin cậy $95\%$ không chứa 0. Nếu khoảng chứa 0, chưa đủ cơ sở bác bỏ $H_0$. Với khối lượng xe, hai cận được tính từ
+\[-0{,}00764734\pm1{,}966065\sqrt{\frac{18{,}7724}{282100521{,}2219}}.\]
+Suy ra $-0{,}008155<\beta_1<-0{,}007140$. Bảng~\ref{t:ci5} cho kết quả tương ứng với cả ba biến.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Kiểm định ý nghĩa hồi quy bằng khoảng tin cậy 95\%}\label{t:ci5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mô hình & Cận dưới & Cận trên & Quyết định có điều kiện\\\midrule
+Dung tích&$-0{,}064455$&$-0{,}055647$&Bác bỏ $H_0$\\
+Công suất&$-0{,}170517$&$-0{,}145172$&Bác bỏ $H_0$\\
+Khối lượng&$-0{,}008155$&$-0{,}007140$&Bác bỏ $H_0$\\
+\bottomrule\end{tabular}\end{table}
+
+Cả ba khoảng đều nằm về phía âm và không chứa 0. Các quyết định phù hợp với kiểm định Student.
+
+\subsection{Kiểm định bằng phân tích phương sai (ANOVA)}\label{sec:hoi-quy-don-kiem-dinh-bang-phan-tich-phuong-sai-anova}
+\textbf{Bước 1. Xác định cặp giả thuyết}\par\nopagebreak[4]
+Xét $H_0:\beta_1=0$ và $H_1:\beta_1\ne0$ với $\alpha=0{,}05$.
+
+\textbf{Bước 2. Lựa chọn tiêu chuẩn kiểm định}\par\nopagebreak[4]
+Bình phương trung bình hồi quy và bình phương trung bình sai số lần lượt là $MSR=SSR/1$ và $MSE=SSE/(n-2)$. Dưới $H_0$ và các giả thiết của mô hình,
+\[F_0=\frac{SSR/1}{SSE/(n-2)}=\frac{MSR}{MSE}\sim F(1,n-2).\]
+
+\textbf{Bước 3. Tính giá trị quan sát}\par\nopagebreak[4]
+Với khối lượng xe, $f_0\approx(16497{,}7598/1)/(7321{,}2337/390)\approx878{,}8309$. Bảng~\ref{t:a} trình bày các thành phần của phân tích phương sai.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Phân tích phương sai của ba mô hình hồi quy đơn}\label{t:a}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Mô hình & Nguồn & Tổng bình phương & Bậc tự do & Bình phương TB & $f_0$\\\midrule
+Dung tích&Hồi quy&$15440{,}1719$&1&$15440{,}1719$&$718{,}6771$\\
+&Sai số&$8378{,}8216$&390&$21{,}4842$&\\
+&Tổng&$23818{,}9935$&391&&\\
+Công suất&Hồi quy&$14433{,}0776$&1&$14433{,}0776$&$599{,}7177$\\
+&Sai số&$9385{,}9159$&390&$24{,}0665$&\\
+&Tổng&$23818{,}9935$&391&&\\
+Khối lượng&Hồi quy&$16497{,}7598$&1&$16497{,}7598$&$878{,}8309$\\
+&Sai số&$7321{,}2337$&390&$18{,}7724$&\\
+&Tổng&$23818{,}9935$&391&&\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Bước 4. Xác định miền bác bỏ}\par\nopagebreak[4]
+Với $f_{0{,}05;1;390}\approx3{,}8654$, ta có
+\[W_\alpha=\{f_0:f_0>f_{\alpha;1;n-2}\}=(3{,}8654;+\infty).\]
+
+\textbf{Bước 5. So sánh và kết luận}\par\nopagebreak[4]
+Với khối lượng xe, $878{,}8309>3{,}8654$ nên bác bỏ $H_0$ khi các giả thiết được đảm bảo. Với dung tích và công suất, $718{,}6771$ và $599{,}7177$ cũng vượt ngưỡng này.
+
+\subsection{Đối chiếu kết quả ba phương pháp}\label{sec:hoi-quy-don-doi-chieu-ket-qua-ba-phuong-phap}
+Bảng~\ref{t:compare5} đối chiếu các quyết định ở mức ý nghĩa $5\%$ với điều kiện các giả thiết hồi quy đúng.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Tổng hợp kết quả kiểm định ý nghĩa hồi quy}\label{t:compare5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mô hình & Student & Khoảng tin cậy & ANOVA\\\midrule
+Dung tích&Bác bỏ $H_0$&Bác bỏ $H_0$&Bác bỏ $H_0$\\
+Công suất&Bác bỏ $H_0$&Bác bỏ $H_0$&Bác bỏ $H_0$\\
+Khối lượng&Bác bỏ $H_0$&Bác bỏ $H_0$&Bác bỏ $H_0$\\
+\bottomrule\end{tabular}\end{table}
+
+Nếu các giả thiết hồi quy đúng, cả ba cách đều cho kết luận bác bỏ $H_0:\beta_1=0$ ở từng mô hình. Tuy nhiên, bác bỏ $\beta_1=0$ chưa đủ để kết luận đường thẳng mô tả đầy đủ mối quan hệ. Độ cong và sự thay đổi độ phân tán ở mục~\ref{sec:hoi-quy-don-danh-gia-tinh-du-cua-mo-hinh-hoi-quy} vẫn là những hạn chế cần lưu ý.
+
+\section{Khoảng tin cậy và dự đoán}\label{sec:hoi-quy-don-khoang-tin-cay-va-du-doan}
+\subsection{Khoảng tin cậy cho các hệ số hồi quy}\label{sec:hoi-quy-don-khoang-tin-cay-cho-cac-he-so-hoi-quy}
+Khi các giả thiết hồi quy đúng, các cận của khoảng tin cậy đối xứng $100(1-\alpha)\%$ cho hệ số góc và hệ số chặn lần lượt là
+\[\hat\beta_1\pm t_{\alpha/2,n-2}\sqrt{\frac{s^2}{S_{xx}}},\qquad
+\hat\beta_0\pm t_{\alpha/2,n-2}\sqrt{s^2\left[\frac1n+\frac{\bar x^2}{S_{xx}}\right]}.\]
+Với mô hình khối lượng, hai cận của khoảng tin cậy $95\%$ cho hệ số chặn được tính từ
+\[46{,}216525\pm1{,}966065\sqrt{18{,}7724\left[\frac1{392}+
+\frac{2977{,}5842^2}{282100521{,}2219}\right]}.\]
+Suy ra $44{,}646282<\beta_0<47{,}786767$. Bảng~\ref{t:b} tổng hợp các khoảng cho cả hai hệ số.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Khoảng tin cậy 95\% cho các hệ số hồi quy}\label{t:b}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Mô hình & Hệ số & Ước lượng & Cận dưới & Cận trên\\\midrule
+Dung tích&$\beta_0$&$35{,}120636$&$34{,}148558$&$36{,}092714$\\
+&$\beta_1$&$-0{,}060051$&$-0{,}064455$&$-0{,}055647$\\
+Công suất&$\beta_0$&$39{,}935861$&$38{,}525212$&$41{,}346510$\\
+&$\beta_1$&$-0{,}157845$&$-0{,}170517$&$-0{,}145172$\\
+Khối lượng&$\beta_0$&$46{,}216525$&$44{,}646282$&$47{,}786767$\\
+&$\beta_1$&$-0{,}007647$&$-0{,}008155$&$-0{,}007140$\\
+\bottomrule\end{tabular}\end{table}
+
+Khi khối lượng tăng 100 lb, mức giảm trung bình theo mô hình được ước lượng trong khoảng 0,7140 đến 0,8155 mpg với độ tin cậy danh nghĩa $95\%$.
+
+\subsection{Khoảng tin cậy cho trung bình của biến phản ứng}\label{sec:hoi-quy-don-khoang-tin-cay-cho-trung-binh-cua-bien-phan-ung}
+Tại $x_0$ cho trước, trung bình của biến phản ứng là $\mu_{Y\mid x_0}=\beta_0+\beta_1x_0$. Ước lượng điểm là $\hat y_0=\hat\beta_0+\hat\beta_1x_0$. Khi đủ điều kiện, hai cận của khoảng tin cậy đối xứng $100(1-\alpha)\%$ cho $\mu_{Y\mid x_0}$ là
+\[\boxed{\hat y_0\pm t_{\alpha/2,n-2}
+\sqrt{s^2\left[\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}}.\]
+Bảng~\ref{t:x05} nêu các giá trị cụ thể dùng chung cho ước lượng và dự đoán. Mỗi giá trị là trung vị của biến tương ứng trong mẫu.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Giá trị dùng để ước lượng và dự đoán}\label{t:x05}
+\begin{tabular}{@{}lrr@{}}\toprule
+Biến giải thích & $x_0$ & Đơn vị\\\midrule
+Dung tích&$151{,}0$&in$^3$\\
+Công suất&$93{,}5$&hp\\
+Khối lượng&$2803{,}5$&lb\\
+\bottomrule\end{tabular}\end{table}
+
+Với $x_0=2803{,}5$ lb, giá trị ước lượng điểm là
+\[\hat y_0\approx46{,}216525-0{,}00764734\times2803{,}5\approx24{,}7772.\]
+Thay số vào công thức, hai cận của khoảng tin cậy $95\%$ được tính từ
+\[\begin{aligned}
+&24{,}7772\pm1{,}966065\sqrt{18{,}7724\left[\frac1{392}+
+\frac{(2803{,}5-2977{,}5842)^2}{282100521{,}2219}\right]}\\
+&\hspace{3em}\approx24{,}7772\pm0{,}4392.
+\end{aligned}\]
+Vậy $\boxed{24{,}3380<\mu_{Y\mid x_0}<25{,}2164}$. Khoảng này dành cho số dặm trung bình mà các xe có khối lượng 2803,5 lb đi được với một gallon nhiên liệu.
+
+\subsection{Dự đoán điểm và khoảng dự đoán cho quan sát mới}\label{sec:hoi-quy-don-du-doan-diem-va-khoang-du-doan-cho-quan-sat-moi}
+Với một xe mới tại $x_0$, dự đoán điểm vẫn là $\hat y_0=\hat\beta_0+\hat\beta_1x_0$. Hai cận của khoảng dự đoán $100(1-\alpha)\%$ cho quan sát mới $y_0$ là
+\[\boxed{\hat y_0\pm t_{\alpha/2,n-2}
+\sqrt{s^2\left[1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}\right]}}.\]
+Đối với một xe mới nặng 2803,5 lb, dự đoán điểm là 24,7772 mpg. Hai cận của khoảng dự đoán $95\%$ được tính từ
+\[\begin{aligned}
+&24{,}7772\pm1{,}966065\sqrt{18{,}7724\left[1+\frac1{392}+
+\frac{(2803{,}5-2977{,}5842)^2}{282100521{,}2219}\right]}\\
+&\hspace{3em}\approx24{,}7772\pm8{,}5297.
+\end{aligned}\]
+Suy ra $\boxed{16{,}2475<y_0<33{,}3069}$. Bảng~\ref{t:pred} so sánh hai loại khoảng của từng mô hình.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Ước lượng và dự đoán ở mức 95\% (mpg)}\label{t:pred}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Mô hình & $x_0$ & $\hat y_0$ & Khoảng cho trung bình & Khoảng dự đoán\\\midrule
+Dung tích&$151{,}0$&$26{,}0529$&($25{,}5545$; $26{,}5513$)&($16{,}9263$; $35{,}1794$)\\
+Công suất&$93{,}5$&$25{,}1774$&($24{,}6708$; $25{,}6840$)&($15{,}5190$; $34{,}8357$)\\
+Khối lượng&$2803{,}5$&$24{,}7772$&($24{,}3380$; $25{,}2164$)&($16{,}2475$; $33{,}3069$)\\
+\bottomrule\end{tabular}\end{table}
+
+Khoảng dự đoán cho một xe mới rộng hơn khoảng tin cậy cho trung bình tại cùng $x_0$ vì còn tính đến biến thiên ngẫu nhiên của từng xe. Hai xe cùng nặng 2803,5 lb vẫn có thể đi được những quãng đường khác nhau với một gallon nhiên liệu.
+
+\section{Đánh giá và lựa chọn mô hình hồi quy đơn}\label{sec:hoi-quy-don-danh-gia-va-lua-chon-mo-hinh-hoi-quy-don}
+\subsection{Hệ số xác định và hệ số tương quan mẫu}\label{sec:hoi-quy-don-he-so-xac-dinh-va-he-so-tuong-quan-mau}
+Hệ số xác định cho biết tỷ lệ biến thiên của biến phản ứng được mô hình giải thích.
+\[\boxed{R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}},\qquad 0\le R^2\le1.\]
+Với mô hình theo khối lượng xe, $R^2\approx16497{,}7598/23818{,}9935\approx0{,}6926$. Mô hình giải thích khoảng $69{,}26\%$ biến thiên của \texttt{mpg} trong mẫu.
+
+Trong hồi quy tuyến tính đơn có hệ số chặn, $R^2=r^2$. Do hệ số góc âm nên
+\[r=-\sqrt{R^2}\approx-\sqrt{0{,}69263043}\approx-0{,}8322.\]
+Kết quả phù hợp với hệ số tương quan mẫu ở Chương~\ref{chap:tuong-quan}.
+
+\newpage\subsection{So sánh và nhận xét ba mô hình}\label{sec:so-sanh-don}
+Bảng~\ref{t:summary5} đối chiếu các kết quả trên cùng một tập xe.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{So sánh ba mô hình hồi quy tuyến tính đơn}\label{t:summary5}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Đại lượng & Dung tích & Công suất & Khối lượng\\\midrule
+Số quan sát&392&392&392\\
+$SST$&$23818{,}9935$&$23818{,}9935$&$23818{,}9935$\\
+$SSR$&$15440{,}1719$&$14433{,}0776$&$16497{,}7598$\\
+$SSE$&$8378{,}8216$&$9385{,}9159$&$7321{,}2337$\\
+$s^2$&$21{,}4842$&$24{,}0665$&$18{,}7724$\\
+$s$&$4{,}6351$&$4{,}9058$&$4{,}3327$\\
+$r$&$-0{,}8051$&$-0{,}7784$&$-0{,}8322$\\
+$R^2$&$0{,}6482$&$0{,}6059$&$0{,}6926$\\
+$R^2$ (\%)&64,82&60,59&69,26\\\bottomrule\end{tabular}\end{table}
+
+Khối lượng giải thích $69{,}26\%$ biến thiên của \texttt{mpg}, cao hơn dung tích ($64{,}82\%$) và công suất ($60{,}59\%$). Mô hình theo khối lượng cũng có tổng bình phương sai số và sai số chuẩn của hàm hồi quy nhỏ nhất. Trong ba mô hình, phương trình được chọn để mô tả xu hướng trên mẫu là
+\[\boxed{\hat y=46{,}216525-0{,}007647W}.\]
+Giá trị $R^2$ lớn chưa đủ để khẳng định mô hình phù hợp hoặc dự đoán chính xác cho xe mới. Phần dư còn độ cong và có độ phân tán thay đổi. Chương~\ref{chap:hoi-quy-boi} xét thêm công suất động cơ để đánh giá mức độ cải thiện khi đã biết khối lượng xe.

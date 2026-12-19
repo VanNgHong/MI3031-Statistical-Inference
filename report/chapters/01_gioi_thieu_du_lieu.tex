@@ -1,0 +1,77 @@
+\chapter{Giới thiệu và tiền xử lý dữ liệu}
+\label{chap:gioi-thieu}
+
+\section{Giới thiệu bộ dữ liệu}\label{sec:gioi-thieu-gioi-thieu-bo-du-lieu}
+Bộ dữ liệu Auto MPG do UCI Machine Learning Repository cung cấp ghi nhận đặc điểm kỹ thuật và mức độ tiết kiệm nhiên liệu của các mẫu ô tô từ đời 1970 đến 1982.
+
+Bộ dữ liệu ban đầu gồm 398 quan sát và 9 thuộc tính. Mỗi quan sát tương ứng với một mẫu ô tô cùng các thông tin liên quan. Bảng~\ref{tab:thuoc-tinh} trình bày ý nghĩa và đơn vị đo của từng thuộc tính.
+
+\begin{table}[H]\centering\small
+\caption{Mô tả các thuộc tính của bộ dữ liệu Auto MPG}\label{tab:thuoc-tinh}
+\begin{tabularx}{\linewidth}{@{}cl>{\raggedright\arraybackslash}Xl@{}}\toprule
+STT & Tên thuộc tính & Ý nghĩa & Đơn vị\\\midrule
+1&\texttt{mpg}&Quãng đường xe đi được với một gallon nhiên liệu&Dặm/gallon\\
+2&\texttt{cylinders}&Số xi lanh của động cơ&Xi lanh\\
+3&\texttt{displacement}&Dung tích động cơ&Inch khối (in$^3$)\\
+4&\texttt{horsepower}&Công suất động cơ&Mã lực (hp)\\
+5&\texttt{weight}&Khối lượng xe&Pound (lb)\\
+6&\texttt{acceleration}&Thời gian tăng tốc từ 0 đến 60 dặm/giờ&Giây (s)\\
+7&\texttt{model\_year}&Năm của mẫu xe&Năm\\
+8&\texttt{origin}&Nguồn gốc xuất xứ của xe&Mã phân loại\\
+9&\texttt{car\_name}&Tên xe&---\\
+\bottomrule
+\end{tabularx}\end{table}
+
+Trong các thuộc tính trên, \texttt{mpg} (\textit{Miles Per Gallon}) phản ánh mức độ tiết kiệm nhiên liệu của ô tô. Giá trị \texttt{mpg} càng lớn thì xe đi được càng xa với cùng một lượng nhiên liệu, nghĩa là xe càng tiết kiệm nhiên liệu.
+
+Đề tài tập trung vào bốn biến định lượng sau đây.
+\begin{itemize}[nosep]
+\item \texttt{mpg} ($Y$) là quãng đường xe đi được với một gallon nhiên liệu.
+\item \texttt{displacement} ($D$) là dung tích động cơ.
+\item \texttt{horsepower} ($H$) là công suất động cơ.
+\item \texttt{weight} ($W$) là khối lượng xe.
+\end{itemize}
+
+Trong phân tích hồi quy, \texttt{mpg} là biến phụ thuộc. Ba biến còn lại đóng vai trò biến độc lập để khảo sát mối liên hệ giữa các đặc điểm kỹ thuật của ô tô và mức độ tiết kiệm nhiên liệu.
+
+\section{Tiền xử lý dữ liệu}\label{sec:gioi-thieu-tien-xu-ly-du-lieu}
+\subsection{Kiểm tra và xử lý dữ liệu thiếu}\label{sec:gioi-thieu-kiem-tra-va-xu-ly-du-lieu-thieu}
+
+Trước khi phân tích thống kê, cần kiểm tra kích thước, kiểu dữ liệu và số lượng giá trị thiếu của từng thuộc tính. Trong tệp dữ liệu gốc, một số giá trị của thuộc tính \texttt{horsepower} được biểu diễn bằng ký tự “?”. Các ký tự này được chuyển thành giá trị thiếu (\texttt{NaN}) để thuận tiện cho việc xử lý và tính toán.
+
+Bảng~\ref{tab:thieu} trình bày kết quả kiểm tra dữ liệu thiếu của từng thuộc tính.
+\begin{table}[H]\centering\small
+\caption{Kết quả kiểm tra dữ liệu thiếu}\label{tab:thieu}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Thuộc tính & Số giá trị hợp lệ & Số giá trị thiếu & Tỷ lệ thiếu (\%)\\\midrule
+\texttt{mpg}&398&0&0,00\\
+\texttt{cylinders}&398&0&0,00\\
+\texttt{displacement}&398&0&0,00\\
+\texttt{horsepower}&392&6&1,51\\
+\texttt{weight}&398&0&0,00\\
+\texttt{acceleration}&398&0&0,00\\
+\texttt{model\_year}&398&0&0,00\\
+\texttt{origin}&398&0&0,00\\
+\texttt{car\_name}&398&0&0,00\\
+\bottomrule
+\end{tabular}\end{table}
+
+Chỉ có thuộc tính \texttt{horsepower} thiếu dữ liệu ở 6 quan sát, chiếm khoảng $1{,}51\%$ tổng số quan sát ban đầu. Do công suất động cơ được dùng trong phân tích tương quan và hồi quy, cả 6 quan sát này được loại khỏi mẫu phân tích. Các quan sát còn lại được giữ nguyên giá trị và đơn vị đo ban đầu.
+
+\subsection{Xác định mẫu dữ liệu phân tích}\label{sec:gioi-thieu-xac-dinh-mau-du-lieu-phan-tich}
+
+Sau khi loại bỏ các quan sát chứa giá trị thiếu, kích thước mẫu là
+\[n=398-6=392.\]
+Bảng~\ref{tab:xuly} tổng hợp số quan sát trước và sau khi xử lý.
+\begin{table}[H]\centering\small
+\caption{Kết quả tiền xử lý dữ liệu}\label{tab:xuly}
+\begin{tabular}{@{}lrr@{}}\toprule
+Nội dung & Số quan sát & Tỷ lệ (\%)\\\midrule
+Dữ liệu ban đầu & 398 & 100,00\\
+Quan sát bị loại bỏ & 6 & 1,51\\
+\textbf{Dữ liệu sau khi xử lý} & \textbf{392} & \textbf{98,49}\\\bottomrule
+\end{tabular}\end{table}
+
+Mẫu phân tích gồm toàn bộ 392 quan sát đầy đủ thông tin, chiếm $98{,}49\%$ số quan sát ban đầu. Các bước kiểm định phân phối, ước lượng tham số, kiểm định giả thuyết, phân tích tương quan và hồi quy đều sử dụng mẫu này. Nhờ đó, có thể so sánh trực tiếp kết quả của các mô hình trên cùng một tập xe.
+
+Do chưa có đầy đủ thông tin về cách lựa chọn các mẫu xe khi thu thập dữ liệu, chưa thể khẳng định mẫu được chọn ngẫu nhiên và đại diện cho toàn bộ các loại ô tô. Đây là một hạn chế cần lưu ý khi suy luận từ mẫu ra tổng thể.

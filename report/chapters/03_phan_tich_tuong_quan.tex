@@ -1,0 +1,164 @@
+\chapter{Phân tích tương quan}
+\label{chap:tuong-quan}
+
+\section{Khảo sát mối quan hệ giữa các biến}\label{sec:tuong-quan-khao-sat-moi-quan-he-giua-cac-bien}
+Phân tích mối liên hệ giữa mức độ tiết kiệm nhiên liệu và ba thông số kỹ thuật sử dụng bốn biến sau.
+\begin{itemize}[nosep]
+\item $Y$ là quãng đường xe đi được với một gallon nhiên liệu (\texttt{mpg}).
+\item $D$ là dung tích động cơ (\texttt{displacement}).
+\item $H$ là công suất động cơ (\texttt{horsepower}).
+\item $W$ là khối lượng xe (\texttt{weight}).
+\end{itemize}
+
+Hình~\ref{f:scatter} biểu diễn mối quan hệ giữa từng thông số kỹ thuật và \texttt{mpg} trên 392 xe. Mỗi điểm tương ứng với một quan sát.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{images/scatter.png}
+\caption{Biểu đồ phân tán giữa mức độ tiết kiệm nhiên liệu và các đặc điểm kỹ thuật của ô tô}\label{f:scatter}
+\end{figure}
+
+\textbf{Dung tích động cơ và mức độ tiết kiệm nhiên liệu}
+
+Các điểm có xu hướng đi xuống từ trái sang phải. Những xe có dung tích động cơ nhỏ thường có giá trị \texttt{mpg} cao hơn. Trong khoảng dung tích từ 70 đến 150 in$^3$, giá trị \texttt{mpg} phân tán khá rộng. Khi dung tích tăng, các giá trị này có xu hướng giảm và tập trung trong một khoảng hẹp hơn.
+
+\textbf{Công suất động cơ và mức độ tiết kiệm nhiên liệu}
+
+Các xe có công suất thấp thường đi được quãng đường dài hơn với cùng một lượng nhiên liệu. Giá trị \texttt{mpg} giảm rõ ở vùng công suất thấp rồi giảm chậm hơn khi công suất tăng. Độ cong và mức phân tán thay đổi cho thấy một đường thẳng có thể chưa mô tả đầy đủ mối quan hệ này.
+
+\textbf{Khối lượng xe và mức độ tiết kiệm nhiên liệu}
+
+Xe nhẹ thường có giá trị \texttt{mpg} cao hơn xe nặng. So với hai biểu đồ còn lại, xu hướng giảm theo khối lượng rõ hơn và gần với dạng tuyến tính hơn.
+
+Cả ba thông số đều có xu hướng biến thiên ngược chiều với \texttt{mpg}. Hệ số tương quan Pearson giúp so sánh mức độ liên hệ tuyến tính của từng cặp biến.
+
+\section{Hệ số tương quan Pearson}\label{sec:tuong-quan-he-so-tuong-quan-pearson}
+\subsection{Cơ sở lý thuyết}\label{sec:tuong-quan-co-so-ly-thuyet}
+\textbf{a) Hệ số tương quan lý thuyết}
+
+Cho hai biến ngẫu nhiên $X$ và $Y$ có kỳ vọng và phương sai hữu hạn, với $V(X)>0$ và $V(Y)>0$. Hiệp phương sai giữa hai biến là
+\[\begin{aligned}
+\operatorname{Cov}(X,Y)&=E[(X-E(X))(Y-E(Y))]\\
+&=E(XY)-E(X)E(Y).
+\end{aligned}\]
+Hệ số tương quan lý thuyết giữa $X$ và $Y$ được xác định bởi
+\[\boxed{\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V(X)V(Y)}}}.\]
+Hệ số tương quan luôn nằm trong đoạn $[-1;1]$. Khi $\rho_{X,Y}>0$, hai biến tương quan tuyến tính thuận. Khi $\rho_{X,Y}<0$, hai biến tương quan tuyến tính nghịch. Nếu $\rho_{X,Y}=0$, hai biến không tương quan tuyến tính.
+
+Giá trị tuyệt đối của hệ số tương quan càng gần 1 thì mối liên hệ tuyến tính càng chặt chẽ. Khi $\lvert\rho_{X,Y}\rvert=1$, hai biến có quan hệ tuyến tính hoàn toàn.
+
+\textbf{b) Hệ số tương quan mẫu}
+
+Với $n$ cặp quan sát $(x_1,y_1),\ldots,(x_n,y_n)$, trung bình mẫu của hai biến lần lượt là
+\[\bar x=\frac1n\sum_{i=1}^n x_i,\qquad \bar y=\frac1n\sum_{i=1}^n y_i.\]
+Đặt
+\[\begin{aligned}
+S_{xx}&=\sum_{i=1}^n(x_i-\bar x)^2=\sum_{i=1}^n x_i^2-n\bar x^2,\\
+S_{yy}&=\sum_{i=1}^n(y_i-\bar y)^2=\sum_{i=1}^n y_i^2-n\bar y^2,\\
+S_{xy}&=\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)=\sum_{i=1}^n x_i y_i-n\bar x\bar y.
+\end{aligned}\]
+Khi $S_{xx}$ và $S_{yy}$ đều dương, hệ số tương quan mẫu là
+\[\boxed{r_{X,Y}=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}}.\]
+Thay các tổng bình phương và tổng tích độ lệch vào công thức trên, ta được
+\[r_{X,Y}=\frac{\displaystyle\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}
+{\sqrt{\displaystyle\sum_{i=1}^n(x_i-\bar x)^2\sum_{i=1}^n(y_i-\bar y)^2}}.\]
+Hệ số tương quan mẫu được dùng để ước lượng hệ số tương quan lý thuyết của tổng thể.
+
+\subsection{Tính hệ số tương quan mẫu}\label{sec:tuong-quan-tinh-he-so-tuong-quan-mau}
+\textbf{a) Hệ số tương quan giữa khối lượng xe và mức độ tiết kiệm nhiên liệu}
+
+Xét $X=W$ là khối lượng xe và $Y$ là số dặm đi được với một gallon nhiên liệu. Cả hai biến đều có 392 quan sát.
+
+\textbf{Bước 1. Tính trung bình mẫu}
+\[\begin{aligned}
+\bar x&=\frac1{392}\sum_{i=1}^{392}x_i=\frac{1167213}{392}\approx2977{,}5842\ \text{lb},\\
+\bar y&=\frac1{392}\sum_{i=1}^{392}y_i=\frac{9190{,}8}{392}\approx23{,}4459\ \text{mpg}.
+\end{aligned}\]
+
+\textbf{Bước 2. Tính các tổng bình phương và tổng tích độ lệch}
+\[\begin{aligned}
+S_{xx}&=\sum_{i=1}^{392}(x_i-\bar x)^2\approx282100521{,}2219,\\
+S_{yy}&=\sum_{i=1}^{392}(y_i-\bar y)^2\approx23818{,}9935,\\
+S_{xy}&=\sum_{i=1}^{392}(x_i-\bar x)(y_i-\bar y)\approx-2157319{,}3153.
+\end{aligned}\]
+
+\textbf{Bước 3. Tính hệ số tương quan mẫu}
+\[r_{W,Y}=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}
+\approx\frac{-2157319{,}3153}{\sqrt{282100521{,}2219\times23818{,}9935}}
+\approx-0{,}8322.\]
+Khối lượng xe và số dặm đi được với một gallon nhiên liệu có tương quan tuyến tính nghịch tương đối chặt chẽ trong mẫu.
+
+\textbf{b) Hệ số tương quan giữa các biến độc lập và biến phụ thuộc}
+
+Áp dụng cùng công thức cho dung tích và công suất động cơ, ta thu được kết quả trong Bảng~\ref{t:corr-sums}.
+\begin{table}[H]\centering\small
+\caption{Kết quả tính hệ số tương quan giữa các biến độc lập và mpg}\label{t:corr-sums}
+\begin{tabular}{lrrr}\toprule
+Đại lượng & Dung tích & Công suất & Khối lượng\\\midrule
+$n$&392&392&392\\
+$\bar x$&194,4120&104,4694&2977,5842\\
+$\bar y$&23,4459&23,4459&23,4459\\
+$S_{xx}$&4281593,7136&579293,6327&282100521,2219\\
+$S_{yy}$&23818,9935&23818,9935&23818,9935\\
+$S_{xy}$&$-257115{,}8158$&$-91438{,}4490$&$-2157319{,}3153$\\
+$r_{X,Y}$&$-0{,}8051$&$-0{,}7784$&$-0{,}8322$\\\bottomrule
+\end{tabular}\end{table}
+Cả ba hệ số đều âm, phù hợp với xu hướng giảm trên Hình~\ref{f:scatter}.
+
+\subsection{Nhận xét kết quả}\label{sec:tuong-quan-nhan-xet-ket-qua}
+Khối lượng xe có liên hệ tuyến tính nghịch chặt chẽ nhất với \texttt{mpg} trong mẫu, tiếp theo là dung tích và công suất động cơ. Xét theo độ lớn của hệ số tương quan, ta có
+\[\lvert r_{W,Y}\rvert>\lvert r_{D,Y}\rvert>\lvert r_{H,Y}\rvert,\qquad
+0{,}8322>0{,}8051>0{,}7784.\]
+Xe nặng hơn, có dung tích lớn hơn hoặc công suất cao hơn thường đi được ít dặm hơn với cùng một lượng nhiên liệu.
+
+\section{Kiểm định giả thuyết về hệ số tương quan}\label{sec:tuong-quan-kiem-dinh-gia-thuyet-ve-he-so-tuong-quan}
+\subsection{Điều kiện áp dụng và phát biểu giả thuyết}\label{sec:tuong-quan-dieu-kien-ap-dung-va-phat-bieu-gia-thuyet}
+Hệ số tương quan mẫu mô tả mối liên hệ tuyến tính trên tập dữ liệu quan sát. Để xét mối liên hệ trong tổng thể, cần kiểm định giả thuyết về hệ số tương quan lý thuyết $\rho$.
+
+Giả sử $(X,Y)$ có phân phối chuẩn hai chiều và $(x_1,y_1),\ldots,(x_n,y_n)$ là các quan sát của một mẫu ngẫu nhiên. Với mức ý nghĩa $\alpha=0{,}05$, xét cặp giả thuyết
+\[\begin{cases}
+H_0:\rho=0 &\text{(hai biến không tương quan tuyến tính)},\\
+H_1:\rho\ne0 &\text{(hai biến có tương quan tuyến tính)}.
+\end{cases}\]
+Chọn tiêu chuẩn kiểm định
+\[\boxed{T_0=\frac{R_{X,Y}\sqrt{n-2}}{\sqrt{1-R_{X,Y}^2}}}.\]
+Nếu $H_0$ đúng và các điều kiện trên được thỏa mãn, $T_0$ có phân phối Student với $n-2$ bậc tự do. Miền bác bỏ là
+\[W_\alpha=\left(-\infty;-t_{\alpha/2}^{(n-2)}\right)\cup
+\left(t_{\alpha/2}^{(n-2)};+\infty\right).\]
+Từ mẫu cụ thể, giá trị quan sát của tiêu chuẩn kiểm định là
+\[t_0=\frac{r_{X,Y}\sqrt{n-2}}{\sqrt{1-r_{X,Y}^2}}.\]
+Nếu $\lvert t_0\rvert>t_{\alpha/2}^{(n-2)}$, bác bỏ $H_0$. Nếu $\lvert t_0\rvert\le t_{\alpha/2}^{(n-2)}$, chưa đủ cơ sở bác bỏ $H_0$.
+
+\subsection{Tiến hành kiểm định và nhận xét}\label{sec:tuong-quan-tien-hanh-kiem-dinh-va-nhan-xet}
+Xét riêng từng cặp giữa \texttt{mpg} và dung tích, công suất hoặc khối lượng xe. Với $n=392$, số bậc tự do là $392-2=390$. Ở mức ý nghĩa $5\%$, giá trị tới hạn là $t_{0{,}025}^{(390)}\approx1{,}9661$. Nếu đủ điều kiện áp dụng, miền bác bỏ là
+\[W_\alpha=(-\infty;-1{,}9661)\cup(1{,}9661;+\infty).\]
+
+\textbf{Đối chiếu điều kiện chuẩn hai chiều}
+
+Nếu một cặp biến có phân phối chuẩn hai chiều thì mỗi biến thành phần phải có phân phối chuẩn. Chiều ngược lại không nhất thiết đúng. Vì vậy, có thể đối chiếu từng biến giải thích với kết quả ở Chương~\ref{chap:suy-luan} trước khi xét tương quan với $Y$.
+
+Bảng~\ref{t:corr-check} ghi thống kê Pearson của từng biến giải thích $X$ và hệ số tương quan mẫu của cặp $(X,Y)$. Thống kê $\chi_0^2$ trong bảng kiểm tra phân phối của riêng $X$, không kiểm tra trực tiếp phân phối hai chiều.
+\begin{table}[H]\centering\small
+\caption{Đối chiếu điều kiện phân phối cho ba cặp biến}\label{t:corr-check}
+\begin{tabular}{lrrl}\toprule
+Cặp biến & $r_{X,Y}$ & $\chi_0^2$ của $X$ & So với ngưỡng 12,5916\\\midrule
+Dung tích và mpg & $-0{,}8051$ & 273,3422 & Vượt ngưỡng\\
+Công suất và mpg & $-0{,}7784$ & 122,1999 & Vượt ngưỡng\\
+Khối lượng và mpg & $-0{,}8322$ & 69,8558 & Vượt ngưỡng\\\bottomrule
+\end{tabular}\end{table}
+
+Với cả ba cặp, dữ liệu không ủng hộ giả thiết chuẩn của biến giải thích. Chỉ riêng điều này đã khiến việc áp dụng giả thiết chuẩn hai chiều thiếu căn cứ. Chương~\ref{chap:suy-luan} không kiểm định phân phối của \texttt{mpg}, nên không đưa ra kết luận về dạng phân phối của biến này.
+
+Do điều kiện chuẩn hai chiều và tính ngẫu nhiên của mẫu chưa được xác nhận, không áp dụng kiểm định Student cho $\rho$ ở cả ba cặp. Các hệ số trong Bảng~\ref{t:corr-sums} mô tả liên hệ tuyến tính trên 392 xe. Việc dừng trước bước kiểm định không có nghĩa là $\rho=0$.
+
+\section{Nhận xét và lựa chọn biến hồi quy}\label{sec:tuong-quan-nhan-xet-va-lua-chon-bien-hoi-quy}
+Cả ba thông số kỹ thuật đều có liên hệ tuyến tính nghịch với \texttt{mpg} trong mẫu. Khối lượng có hệ số tương quan lớn nhất về giá trị tuyệt đối, tiếp theo là dung tích và công suất động cơ.
+
+Hệ số tương quan cho biết chiều và mức độ liên hệ tuyến tính. Để ước tính mức thay đổi của \texttt{mpg} ứng với một đơn vị thay đổi của từng thông số, Chương~\ref{chap:hoi-quy-don} xét ba mô hình trong Bảng~\ref{t:corr-models}.
+\begin{table}[H]\centering\small
+\caption{Các mô hình hồi quy tuyến tính đơn được lựa chọn}\label{t:corr-models}
+\begin{tabular}{cll}\toprule
+Mô hình & Biến phụ thuộc & Biến độc lập\\\midrule
+1 & mpg & displacement\\
+2 & mpg & horsepower\\
+3 & mpg & weight\\\bottomrule
+\end{tabular}\end{table}
+Việc xây dựng ba mô hình trên cùng 392 xe cho phép so sánh mức biến thiên của \texttt{mpg} mà từng thông số giải thích được. Chương~\ref{chap:hoi-quy-boi} kết hợp khối lượng và công suất động cơ trong một mô hình để đánh giá phần biến thiên được giải thích thêm khi đã biết khối lượng xe.

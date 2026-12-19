@@ -1,0 +1,240 @@
+\chapter{Kiểm định phân phối và suy luận về giá trị trung bình}
+\label{chap:suy-luan}
+
+\section{Kiểm định phân phối chuẩn}\label{sec:suy-luan-kiem-dinh-phan-phoi-chuan}
+\subsection{Lựa chọn biến và phát biểu giả thuyết}\label{sec:suy-luan-lua-chon-bien-va-phat-bieu-gia-thuyet}
+Xét riêng dung tích động cơ $D$ (in$^3$), công suất $H$ (hp) và khối lượng xe $W$ (lb) trên cùng 392 quan sát đầy đủ. Với mỗi biến $X\in\{D,H,W\}$, kiểm định Chi-bình phương Pearson ở mức ý nghĩa $\alpha=0{,}05$ được dùng để xét cặp giả thuyết
+\[\begin{cases}H_0:X\text{ có phân phối chuẩn},\\H_1:X\text{ không có phân phối chuẩn}.\end{cases}\]
+Mỗi biến có kỳ vọng và phương sai riêng. Các quyết định kiểm định trong Chương~\ref{chap:suy-luan} phụ thuộc vào giả thiết mẫu ngẫu nhiên và các quan sát độc lập.
+
+\subsection{Cơ sở lý thuyết}\label{sec:suy-luan-co-so-ly-thuyet}
+Giả sử $X$ là biến ngẫu nhiên có hàm phân phối xác suất $F_X(x)$ chưa biết. Ta cần kiểm định xem $X$ có tuân theo quy luật phân phối $F_0(x)$ cho trước hay không.
+
+\textbf{Bước 1. Xác định cặp giả thuyết}
+\[\begin{cases}
+H_0:F_X(x)=F_0(x)\text{ với mọi }x,\\
+H_1:F_X(x)\ne F_0(x)\text{ với ít nhất một }x.
+\end{cases}\]
+Chia miền giá trị của $X$ thành $k$ khoảng rời nhau có dạng $(a_i;b_i]$. Với mẫu ngẫu nhiên kích thước $n$, gọi $n_i$ là tần số quan sát trong khoảng thứ $i$, $P_i$ là xác suất để $X$ thuộc khoảng đó khi $H_0$ đúng và $nP_i$ là tần số lý thuyết tương ứng. Khi đó
+\[\sum_{i=1}^k n_i=n,\qquad \sum_{i=1}^kP_i=1.\]
+Đối với biến ngẫu nhiên liên tục, ta có
+\[P_i=P(a_i<X\le b_i)=F_0(b_i)-F_0(a_i).\]
+Trong trường hợp kiểm định phân phối chuẩn $N(\mu,\sigma^2)$ với hai tham số chưa biết, ta dùng trung bình mẫu và phương sai mẫu hiệu chỉnh để ước lượng $\mu$ và $\sigma^2$.
+\[\bar x=\frac1n\sum_{j=1}^n x_j,\qquad s^2=\frac1{n-1}\sum_{j=1}^n(x_j-\bar x)^2.\]
+Với $\Phi$ là hàm phân phối của biến ngẫu nhiên chuẩn tắc $N(0,1)$, xác suất ước lượng của khoảng thứ $i$ là
+\[P_i=\Phi\left(\frac{b_i-\bar x}{s}\right)-\Phi\left(\frac{a_i-\bar x}{s}\right).\]
+
+\textbf{Bước 2. Lựa chọn tiêu chuẩn kiểm định}
+
+Chọn tiêu chuẩn kiểm định
+\[\chi^2=\sum_{i=1}^k\frac{(n_i-nP_i)^2}{nP_i}.\]
+Nếu $H_0$ đúng và kích thước mẫu đủ lớn, thống kê $\chi^2$ có phân phối xấp xỉ Chi-bình phương với $k-r-1$ bậc tự do, trong đó $r$ là số tham số chưa biết cần ước lượng từ mẫu.
+
+\textbf{Bước 3. Xác định miền bác bỏ}
+
+Với mức ý nghĩa $\alpha$, miền bác bỏ giả thuyết $H_0$ là
+\[W_\alpha=(\chi^2_{\alpha;k-r-1};+\infty).\]
+
+\textbf{Bước 4. Tính giá trị quan sát và đưa ra kết luận}
+
+Từ mẫu cụ thể, tính giá trị quan sát $\chi_0^2$ của tiêu chuẩn kiểm định. Nếu $\chi_0^2\in W_\alpha$, bác bỏ $H_0$. Nếu $\chi_0^2\notin W_\alpha$, chưa đủ cơ sở bác bỏ $H_0$.
+
+\subsection{Tiến hành kiểm định Chi-bình phương Pearson}\label{sec:suy-luan-tien-hanh-kiem-dinh-chi-binh-phuong-pearson}
+\textbf{Bước 1. Tính các đặc trưng mẫu}
+
+Bảng~\ref{t:means3} tổng hợp các đặc trưng mẫu theo đơn vị gốc của mỗi biến. Phương sai có đơn vị là bình phương đơn vị đo.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Đặc trưng mẫu của ba thông số kỹ thuật}\label{t:means3}
+\begin{tabular}{lrrrr}\toprule
+Biến&$n$&$\bar x$&$s^2$&$s$\\[3pt]\midrule
+Dung tích&392&194,4120&10950,3676&104,6440\\
+Công suất&392&104,4694&1481,5694&38,4912\\
+Khối lượng&392&2977,5842&721484,7090&849,4026\\
+\bottomrule\end{tabular}\end{table}
+
+Ví dụ, từ $n=392$ quan sát sau khi tiền xử lý, ta tính được trung bình mẫu, phương sai mẫu hiệu chỉnh và độ lệch chuẩn mẫu hiệu chỉnh của biến \texttt{weight}.
+\[\begin{aligned}
+\bar x&=\frac1n\sum_{i=1}^n x_i=\frac{1167213}{392}\approx2977{,}5842\ \text{lb},\\
+s^2&=\frac1{n-1}\sum_{i=1}^n(x_i-\bar x)^2=\frac{282100521{,}2219}{391}\approx721484{,}7090\ \text{lb}^2,\\
+s&=\sqrt{s^2}\approx\sqrt{721484{,}7090}\approx849{,}4026\ \text{lb}.
+\end{aligned}\]
+Như vậy, hai tham số của phân phối chuẩn được ước lượng bởi $\hat\mu=2977{,}5842$ và $\hat\sigma^2=721484{,}7090$.
+
+\textbf{Bước 2. Chia khoảng và tính tần số lý thuyết}
+
+Mỗi biến được chia thành 9 khoảng, gồm 7 khoảng giữa có độ rộng bằng nhau và hai khoảng mở ở hai đầu. Các mốc được chọn theo thang đo của từng biến. Dung tích có các mốc từ 80 đến 360 in$^3$, cách nhau 40 in$^3$. Công suất có các mốc từ 50 đến 155 hp, cách nhau 15 hp. Khối lượng có các mốc từ 2000 đến 4100 lb, cách nhau 300 lb. Mỗi giá trị đúng bằng mốc được tính vào lớp có cận trên là mốc đó.
+
+\textbf{Ví dụ tính tần số lý thuyết cho khối lượng xe}
+
+Xét khoảng thứ nhất $(-\infty;2000]$, ta có
+\[P_1=P(X\le2000)\approx\Phi\left(\frac{2000-2977{,}5842}{849{,}4026}\right)\approx0{,}124885.\]
+Tần số lý thuyết tương ứng là $nP_1\approx48{,}9549$. Tần số thực tế quan sát được là $n_1=43$. Do đó,
+\[\frac{(n_1-nP_1)^2}{nP_1}\approx\frac{(43-48{,}9549)^2}{48{,}9549}\approx0{,}7244.\]
+Đối với khoảng thứ hai $(2000;2300]$, ta có
+\[\begin{aligned}
+P_2&=P(2000<X\le2300)\\
+&\approx\Phi\left(\frac{2300-\bar x}{s}\right)-\Phi\left(\frac{2000-\bar x}{s}\right)\approx0{,}087632.
+\end{aligned}\]
+Bảng~\ref{t:chiD} trình bày kết quả chia lớp và tính tần số cho dung tích động cơ.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Kiểm định Chi-bình phương Pearson cho dung tích động cơ}\label{t:chiD}
+\begin{tabular}{lrrrr}\toprule
+Khoảng (in$^3$)&$n_i$&$P_i$&$nP_i$&$(n_i-nP_i)^2/(nP_i)$\\[3pt]\midrule
+$(-\infty;80]$&16&0,137121&53,7515&26,5142\\
+$(80;120]$&128&0,101391&39,7453&195,9704\\
+$(120;160]$&67&0,132623&51,9882&4,3347\\
+$(160;200]$&23&0,150158&58,8620&21,8492\\
+$(200;240]$&32&0,147161&57,6870&11,4380\\
+$(240;280]$&28&0,124838&48,9364&8,9572\\
+$(280;320]$&42&0,091667&35,9333&1,0243\\
+$(320;360]$&31&0,058262&22,8385&2,9165\\
+$(360;+\infty)$&25&0,056780&22,2577&0,3379\\
+Tổng&392&1&392&273,3422\\
+\bottomrule\end{tabular}\end{table}
+Khoảng $(80;120]$ có 128 xe, trong khi tần số lý thuyết chỉ là 39,7453. Đây là lớp đóng góp nhiều nhất vào thống kê Pearson của biến này.
+
+Bảng~\ref{t:chiH} trình bày kết quả chia lớp và tính tần số cho công suất động cơ.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Kiểm định Chi-bình phương Pearson cho công suất động cơ}\label{t:chiH}
+\begin{tabular}{lrrrr}\toprule
+Khoảng (hp)&$n_i$&$P_i$&$nP_i$&$(n_i-nP_i)^2/(nP_i)$\\[3pt]\midrule
+$(-\infty;50]$&6&0,078518&30,7789&19,9485\\
+$(50;65]$&31&0,074066&29,0340&0,1331\\
+$(65;80]$&82&0,109897&43,0798&35,1623\\
+$(80;95]$&92&0,140354&55,0188&24,8570\\
+$(95;110]$&65&0,154290&60,4817&0,3375\\
+$(110;125]$&18&0,145991&57,2285&26,8900\\
+$(125;140]$&21&0,118902&46,6096&14,0712\\
+$(140;155]$&37&0,083354&32,6747&0,5726\\
+$(155;+\infty)$&40&0,094628&37,0941&0,2276\\
+Tổng&392&1&392&122,1999\\
+\bottomrule\end{tabular}\end{table}
+Khoảng $(80;95]$ có 82 xe, gần gấp đôi tần số lý thuyết 43,0798. Đây là lớp đóng góp nhiều nhất vào thống kê Pearson của biến này.
+
+Bảng~\ref{t:chi} trình bày kết quả chia lớp và tính tần số cho khối lượng xe.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Kiểm định Chi-bình phương Pearson cho khối lượng xe}\label{t:chi}
+\begin{tabular}{lrrrr}\toprule
+Khoảng (lb)&$n_i$&$P_i$&$nP_i$&$(n_i-nP_i)^2/(nP_i)$\\[3pt]\midrule
+$(-\infty;2000]$&43&0,124885&48,9549&0,7244\\
+$(2000;2300]$&75&0,087632&34,3517&48,0991\\
+$(2300;2600]$&44&0,115813&45,3987&0,0431\\
+$(2600;2900]$&45&0,135281&53,0303&1,2160\\
+$(2900;3200]$&38&0,139670&54,7506&5,1248\\
+$(3200;3500]$&38&0,127454&49,9621&2,8640\\
+$(3500;3800]$&29&0,102799&40,2973&3,1672\\
+$(3800;4100]$&26&0,073284&28,7274&0,2589\\
+$(4100;+\infty)$&54&0,093181&36,5270&8,3584\\
+Tổng&392&1&392&69,8558\\
+\bottomrule\end{tabular}\end{table}
+Khoảng $(2000;2300]$ có 75 xe so với tần số lý thuyết 34,3517. Đây là lớp đóng góp nhiều nhất vào thống kê Pearson của biến này.
+
+Tần số lý thuyết nhỏ nhất của $D,H,W$ lần lượt là 22,2577, 29,0340 và 28,7274.
+
+\textbf{Bước 3. Tính giá trị quan sát của tiêu chuẩn kiểm định}
+
+Cộng các đóng góp trước khi làm tròn theo công thức $\chi_0^2=\sum_{i=1}^9(n_i-nP_i)^2/(nP_i)$, ta được
+\[\chi^2_{0,D}=273{,}3422,\quad\chi^2_{0,H}=122{,}1999,\quad\chi^2_{0,W}=69{,}8558.\]
+
+\textbf{Bước 4. Xác định miền bác bỏ}
+
+Mỗi biến có $k=9$ lớp và $r=2$ tham số cần ước lượng. Số bậc tự do là $9-2-1=6$. Ở mức ý nghĩa $5\%$, miền bác bỏ là
+\[W_\alpha=(\chi^2_{0{,}05;6};+\infty)\approx(12{,}5916;+\infty).\]
+
+\subsection{Kết quả và nhận xét}\label{sec:suy-luan-ket-qua-va-nhan-xet}
+Cả ba giá trị quan sát đều lớn hơn 12,5916. Nếu điều kiện lấy mẫu được đảm bảo, bác bỏ giả thuyết phân phối chuẩn cho từng biến dung tích, công suất và khối lượng. Kết quả này ứng với cách chia lớp đã nêu.
+
+Phân phối của từng thông số khác với phân phối của trung bình mẫu. Khi mẫu ngẫu nhiên đủ lớn và các quan sát độc lập, vẫn có thể dùng xấp xỉ chuẩn để suy luận về trung bình.
+
+\section{Ước lượng khoảng tin cậy cho giá trị trung bình}\label{sec:suy-luan-uoc-luong-khoang-tin-cay-cho-gia-tri-trung-binh}
+Mục tiêu là xây dựng khoảng tin cậy $95\%$ cho trung bình của từng thông số kỹ thuật khi chưa biết phương sai tổng thể.
+
+\subsection{Cơ sở lý thuyết}\label{sec:suy-luan-co-so-ly-thuyet-2}
+Giả sử $X$ có kỳ vọng $E(X)=\mu$ và phương sai hữu hạn $V(X)=\sigma^2$. Xét mẫu ngẫu nhiên $W_X=(X_1,X_2,\ldots,X_n)$. Khi kích thước mẫu đủ lớn, thống kê
+\[Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\]
+có phân phối xấp xỉ chuẩn tắc $N(0,1)$. Khi chưa biết phương sai tổng thể và $n\ge40$, có thể thay $\sigma$ bằng độ lệch chuẩn mẫu hiệu chỉnh $S$. Khi đó
+\[\frac{\bar X-\mu}{S/\sqrt n}\overset{\text{xấp xỉ}}{\sim}N(0,1).\]
+Với độ tin cậy $1-\alpha$, ta có
+\[P\left(-z_{\alpha/2}<\frac{\bar X-\mu}{S/\sqrt n}<z_{\alpha/2}\right)\approx1-\alpha.\]
+Biến đổi bất đẳng thức trên, ta được
+\[P\left(\bar X-z_{\alpha/2}\frac{S}{\sqrt n}<\mu<\bar X+z_{\alpha/2}\frac{S}{\sqrt n}\right)\approx1-\alpha.\]
+Do đó, khoảng tin cậy đối xứng xấp xỉ $100(1-\alpha)\%$ cho kỳ vọng $\mu$ là
+\[\boxed{\left(\bar x-z_{\alpha/2}\frac{s}{\sqrt n};\ \bar x+z_{\alpha/2}\frac{s}{\sqrt n}\right)}.\]
+Trong đó, $\bar x$ là trung bình mẫu, $s$ là độ lệch chuẩn mẫu hiệu chỉnh, $n$ là kích thước mẫu và $z_{\alpha/2}$ là giá trị tới hạn của phân phối chuẩn tắc.
+
+\subsection{Tính khoảng tin cậy}\label{sec:suy-luan-tinh-khoang-tin-cay}
+Minh họa với khối lượng xe. Từ kết quả ở mục~\ref{sec:suy-luan-kiem-dinh-phan-phoi-chuan}, ta có $n=392$, $\bar x=2977{,}5842$ lb và $s=849{,}4026$ lb. Vì $392\ge40$, mẫu đáp ứng điều kiện về kích thước để sử dụng xấp xỉ chuẩn.
+
+Với độ tin cậy $95\%$, ta có $1-\alpha=0{,}95$, suy ra $\alpha=0{,}05$. Tra phân phối chuẩn tắc được $z_{0{,}025}\approx1{,}9600$. Sai số chuẩn của trung bình mẫu và độ chính xác của ước lượng lần lượt là
+\[\frac{s}{\sqrt n}\approx\frac{849{,}4026}{\sqrt{392}}\approx42{,}9013\ \text{lb},\qquad
+\varepsilon=z_{\alpha/2}\frac{s}{\sqrt n}\approx84{,}0850\ \text{lb}.\]
+Cận dưới và cận trên của khoảng tin cậy là
+\[\begin{aligned}
+\bar x-\varepsilon&\approx2977{,}5842-84{,}0850=2893{,}4992\ \text{lb},\\
+\bar x+\varepsilon&\approx2977{,}5842+84{,}0850=3061{,}6692\ \text{lb}.
+\end{aligned}\]
+Vậy khoảng tin cậy xấp xỉ $95\%$ cho khối lượng trung bình của ô tô, tính bằng lb, là
+\[\boxed{2893{,}4992<\mu<3061{,}6692}.\]
+
+Bảng~\ref{t:ci3} áp dụng cùng công thức cho ba biến, với $SE=s/\sqrt{392}$ và $\varepsilon=z_{0{,}025}SE$.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Khoảng tin cậy xấp xỉ 95\% cho từng trung bình}\label{t:ci3}
+\begin{tabular}{lrrrrr}\toprule
+Biến&$\bar x$&$SE$&$\varepsilon$&Cận dưới&Cận trên\\[3pt]\midrule
+$D$ (in$^3$)&194,4120&5,2853&10,3590&184,0530&204,7710\\
+$H$ (hp)&104,4694&1,9441&3,8104&100,6590&108,2797\\
+$W$ (lb)&2977,5842&42,9013&84,0850&2893,4992&3061,6692\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Kết quả và nhận xét}\label{sec:suy-luan-ket-qua-va-nhan-xet-2}
+Khoảng ước lượng cho dung tích trung bình chứa 200 in$^3$, còn khoảng cho khối lượng trung bình chứa 3000 lb. Với công suất, cả hai cận đều lớn hơn 100 hp. Các khoảng có độ tin cậy danh nghĩa $95\%$ cho từng biến nếu điều kiện lấy mẫu đúng.
+
+\section{Kiểm định giả thuyết về giá trị trung bình cho trước}\label{sec:suy-luan-kiem-dinh-gia-thuyet-ve-gia-tri-trung-binh-cho-truoc}
+\subsection{Cơ sở lý thuyết và phát biểu giả thuyết}\label{sec:suy-luan-co-so-ly-thuyet-va-phat-bieu-gia-thuyet}
+Giả sử $X$ có kỳ vọng $\mu$ và phương sai $\sigma^2$ chưa biết. Từ một mẫu ngẫu nhiên kích thước $n$, ta cần kiểm định xem kỳ vọng của tổng thể có bằng giá trị $\mu_0$ cho trước hay không.
+
+Xét bài toán kiểm định hai phía với cặp giả thuyết
+\[H_0:\mu=\mu_0,\qquad H_1:\mu\ne\mu_0.\]
+Khi kích thước mẫu lớn và phương sai tổng thể chưa biết, chọn tiêu chuẩn kiểm định
+\[Z_0=\frac{\bar X-\mu_0}{S/\sqrt n}.\]
+Nếu $H_0$ đúng thì $Z_0$ có phân phối xấp xỉ chuẩn tắc $N(0,1)$. Với mức ý nghĩa $\alpha$, miền bác bỏ là
+\[W_\alpha=(-\infty;-z_{\alpha/2})\cup(z_{\alpha/2};+\infty).\]
+Từ mẫu cụ thể, tính giá trị quan sát $z_0=(\bar x-\mu_0)/(s/\sqrt n)$. Nếu $\lvert z_0\rvert>z_{\alpha/2}$, bác bỏ $H_0$. Nếu $\lvert z_0\rvert\le z_{\alpha/2}$, chưa đủ cơ sở bác bỏ $H_0$.
+
+Mốc 3000 lb được giữ cho khối lượng xe. Hai mốc 200 in$^3$ và 100 hp được chọn để minh họa cách kiểm định với dung tích và công suất. Đây là các giá trị đối chiếu trong bài toán, không phải tiêu chuẩn kỹ thuật của ô tô.
+
+\subsection{Tiến hành kiểm định}\label{sec:suy-luan-tien-hanh-kiem-dinh}
+\textbf{Bước 1. Xác định cặp giả thuyết}
+
+Mỗi kiểm định hai phía được thực hiện riêng ở mức ý nghĩa $\alpha=0{,}05$.
+\[\begin{array}{lll}
+\text{Dung tích (in$^3$)} & H_0:\mu_D=200 & H_1:\mu_D\ne200\\
+\text{Công suất (hp)} & H_0:\mu_H=100 & H_1:\mu_H\ne100\\
+\text{Khối lượng (lb)} & H_0:\mu_W=3000 & H_1:\mu_W\ne3000
+\end{array}\]
+
+\textbf{Bước 2. Lựa chọn tiêu chuẩn kiểm định}
+
+Cả ba biến có $n=392$ và phương sai tổng thể chưa biết. Với mẫu ngẫu nhiên lớn gồm các quan sát độc lập, dưới mỗi $H_0$, thống kê $Z_0=(\bar X-\mu_0)/(S/\sqrt{392})$ có phân phối xấp xỉ chuẩn tắc.
+
+\textbf{Bước 3. Tính giá trị quan sát}
+\[\begin{aligned}
+z_{0,D}&\approx\frac{194{,}4120-200}{104{,}6440/\sqrt{392}}\approx-1{,}0573,\\
+z_{0,H}&\approx\frac{104{,}4694-100}{38{,}4912/\sqrt{392}}\approx2{,}2990,\\
+z_{0,W}&\approx\frac{2977{,}5842-3000}{849{,}4026/\sqrt{392}}\approx-0{,}5225.
+\end{aligned}\]
+
+\textbf{Bước 4. Xác định miền bác bỏ}
+
+Với $z_{0{,}025}\approx1{,}9600$, miền bác bỏ của từng kiểm định là
+\[W_\alpha=(-\infty;-1{,}9600)\cup(1{,}9600;+\infty).\]
+
+\textbf{Bước 5. So sánh và đưa ra quyết định}
+
+Với dung tích và khối lượng, $1{,}0573<1{,}9600$ và $0{,}5225<1{,}9600$ nên chưa đủ cơ sở bác bỏ hai giả thuyết tương ứng. Với công suất, $2{,}2990>1{,}9600$ nên bác bỏ $H_0:\mu_H=100$.
+
+\subsection{Kết quả và nhận xét}\label{sec:suy-luan-ket-qua-va-nhan-xet-3}
+Nếu các điều kiện lấy mẫu được đáp ứng, ở mức ý nghĩa $5\%$, có bằng chứng cho thấy công suất trung bình khác 100 hp. Trung bình mẫu cao hơn mốc này 4,4694 hp. Chưa đủ bằng chứng để kết luận dung tích trung bình khác 200 in$^3$ hay khối lượng trung bình khác 3000 lb. Điều đó không chứng minh hai trung bình bằng đúng các mốc đã chọn.
+
+Các quyết định phù hợp với Bảng~\ref{t:ci3}. Do chưa xác minh được cách lấy mẫu, cần thận trọng khi mở rộng kết luận ra ngoài 392 xe.
+

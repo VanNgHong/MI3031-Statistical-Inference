@@ -1,0 +1,87 @@
+\chapter{Kết luận}
+\label{chap:ket-luan}
+
+\section{Tổng kết kết quả nghiên cứu}\label{sec:ket-luan-tong-ket-ket-qua-nghien-cuu}
+Báo cáo đã vận dụng kiến thức của môn Suy luận thống kê để tìm hiểu đặc điểm phân phối của ba thông số kỹ thuật và mối liên hệ giữa các thông số này với mức tiết kiệm nhiên liệu của ô tô trong bộ dữ liệu Auto MPG.
+
+Trong 398 quan sát ban đầu, 6 quan sát thiếu thông tin về công suất động cơ. Toàn bộ 392 quan sát còn lại được sử dụng để mô tả dữ liệu, kiểm định phân phối, ước lượng khoảng tin cậy, kiểm định giả thuyết về trung bình, phân tích tương quan và xây dựng các mô hình hồi quy tuyến tính.
+
+\textbf{a) Đặc điểm phân phối và suy luận thống kê}\par\nopagebreak[4]
+Bảng~\ref{t:summary8} tổng hợp trung bình mẫu và kết quả kiểm định hai phía ở mức ý nghĩa 5\%. Các quyết định trong bảng giả định mẫu ngẫu nhiên và các quan sát độc lập. Với mỗi thông số, giả thuyết $H_0$ cho rằng trung bình tổng thể bằng mốc minh họa tương ứng.
+\begin{table}[H]\centering\small
+\caption{Tổng hợp kết quả kiểm định trung bình của ba thông số kỹ thuật}\label{t:summary8}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Thông số & Trung bình mẫu & Mốc kiểm định & Kết luận\\\midrule
+Dung tích động cơ & 194,4120 in$^3$ & 200 in$^3$ & Chưa bác bỏ $H_0$\\
+Công suất động cơ & 104,4694 hp & 100 hp & Bác bỏ $H_0$\\
+Khối lượng xe & 2977,5842 lb & 3000 lb & Chưa bác bỏ $H_0$\\\bottomrule
+\end{tabular}\end{table}
+Với cách chia lớp ở Chương~\ref{chap:suy-luan}, cả ba thống kê Pearson đều vượt giá trị tới hạn. Nếu các điều kiện lấy mẫu được đáp ứng, ở mức ý nghĩa 5\% có đủ cơ sở bác bỏ giả thuyết phân phối chuẩn cho từng biến. Tuy vậy, nếu các quan sát được lấy mẫu ngẫu nhiên, độc lập và tổng thể có phương sai hữu hạn, kích thước mẫu 392 cho phép sử dụng xấp xỉ chuẩn đối với trung bình mẫu theo định lý giới hạn trung tâm.
+
+Với các điều kiện trên, có đủ cơ sở để kết luận công suất động cơ trung bình khác 100 hp. Khoảng tin cậy 95\% cho công suất trung bình từ 100,6590 đến 108,2797 hp nằm hoàn toàn phía trên mốc này. Đối với dung tích động cơ và khối lượng xe, chưa đủ bằng chứng để kết luận trung bình tổng thể khác các mốc 200 in$^3$ và 3000 lb tương ứng. Các mốc này chỉ dùng để minh họa bài toán kiểm định.
+
+\textbf{b) Mối tương quan giữa các biến}\par\nopagebreak[4]
+Bảng~\ref{t:corr8} cho thấy cả ba thông số kỹ thuật đều có tương quan tuyến tính âm với mức tiết kiệm nhiên liệu trong mẫu.
+\begin{table}[H]\centering\small
+\caption{Hệ số tương quan mẫu với mức tiết kiệm nhiên liệu}\label{t:corr8}
+\begin{tabular}{lr}\toprule
+Cặp biến & Hệ số tương quan $r$\\\midrule
+Dung tích động cơ và \texttt{mpg} & $-0{,}8051$\\
+Công suất động cơ và \texttt{mpg} & $-0{,}7784$\\
+Khối lượng xe và \texttt{mpg} & $-0{,}8322$\\\bottomrule
+\end{tabular}\end{table}
+Xét theo giá trị tuyệt đối của hệ số tương quan, khối lượng xe có liên hệ tuyến tính mạnh nhất với \texttt{mpg}, tiếp theo là dung tích và công suất động cơ. Những xe nặng hơn, có dung tích lớn hơn hoặc công suất cao hơn thường đi được quãng đường ngắn hơn với cùng một lượng nhiên liệu.
+
+Các hệ số trên mô tả 392 xe trong mẫu. Do chưa đủ căn cứ để giả định các cặp biến có phân phối chuẩn hai chiều, báo cáo dừng ở việc mô tả tương quan mẫu và không kết luận về ý nghĩa thống kê của hệ số tương quan tổng thể.
+
+\textbf{c) Kết quả xây dựng mô hình hồi quy}\par\nopagebreak[4]
+Trong ba mô hình hồi quy tuyến tính đơn, mô hình theo khối lượng xe có hệ số xác định cao nhất, với $R^2=0{,}6926$. Riêng khối lượng xe giải thích được khoảng 69,26\% sự biến thiên của mức tiết kiệm nhiên liệu trong mẫu.
+
+Khi sử dụng đồng thời khối lượng xe và công suất động cơ, phương trình hồi quy tuyến tính bội thu được là
+\[\boxed{\widehat{\mathrm{mpg}}=45{,}640211-0{,}00579416\,\mathrm{weight}-0{,}04730286\,\mathrm{horsepower}}.\]
+Mô hình có $R^2=0{,}7064$ và $R_{\mathrm{adj}}^2=0{,}7049$. Nếu các giả thiết kiểm định được thỏa mãn, cả hai hệ số góc đều có ý nghĩa thống kê ở mức 5\%.
+
+Trong bốn mô hình đã khảo sát, mô hình bội phù hợp nhất với dữ liệu hiện có, giải thích được khoảng 70,64\% sự biến thiên của mức tiết kiệm nhiên liệu. Theo số liệu chưa làm tròn, công suất động cơ giúp giải thích thêm khoảng 1,37 điểm phần trăm khi đã biết khối lượng xe. Vì vậy, trong ba mô hình đơn, mô hình theo khối lượng giải thích được nhiều nhất sự biến thiên của \texttt{mpg} trong mẫu.
+
+\section{Ý nghĩa thực tiễn}\label{sec:ket-luan-y-nghia-thuc-tien}
+\textbf{a) Đối với người sử dụng ô tô}\par\nopagebreak[4]
+Mức tiết kiệm nhiên liệu ảnh hưởng trực tiếp đến chi phí vận hành xe. Khi so sánh những mẫu xe có đặc điểm tương tự các xe trong bộ dữ liệu, người sử dụng có thể tham khảo cả khối lượng và công suất động cơ để ước tính sự khác biệt về quãng đường đi được với một gallon nhiên liệu.
+
+Theo mô hình hồi quy bội, khi hai xe có cùng công suất động cơ và chênh nhau 100 lb, xe nặng hơn có mức tiết kiệm nhiên liệu ước tính thấp hơn khoảng 0,5794 mpg. Khi hai xe có cùng khối lượng và chênh nhau 10 hp, xe có công suất cao hơn có mức tiết kiệm nhiên liệu ước tính thấp hơn khoảng 0,4730 mpg.
+
+Các con số này mô tả mức chênh lệch trung bình theo mô hình. Chúng chưa đủ để kết luận việc thay đổi riêng một thông số trên một chiếc xe cụ thể sẽ làm mức tiết kiệm nhiên liệu thay đổi đúng bằng lượng tương ứng.
+
+\textbf{b) Đối với việc ước lượng mức tiết kiệm nhiên liệu}\par\nopagebreak[4]
+Xét một xe có khối lượng 2803,5 lb và công suất động cơ 93,5 hp. Thay hai giá trị này vào phương trình hồi quy bội, ta được
+\[\begin{aligned}
+\widehat{\mathrm{mpg}}&=45{,}640211-0{,}00579416\times2803{,}5-0{,}04730286\times93{,}5\\
+&\approx24{,}97.
+\end{aligned}\]
+Quãng đường ước tính là 24,97 dặm với một gallon nhiên liệu. Có thể dùng kết quả này làm thông tin tham khảo khi chưa có số liệu đo thực tế. Hai xe cùng khối lượng và công suất vẫn có thể đi được những quãng đường khác nhau do những yếu tố mà mô hình chưa xét đến.
+
+\textbf{c) Đối với việc ứng dụng kiến thức suy luận thống kê}\par\nopagebreak[4]
+Thống kê mô tả giúp nhận biết giá trị trung bình và mức độ phân tán của từng thông số. Ước lượng khoảng và kiểm định giả thuyết giúp đánh giá những nhận định về trung bình tổng thể dựa trên thông tin từ mẫu. Phân tích tương quan cho biết chiều và mức độ liên hệ tuyến tính, còn hồi quy cho phép biểu diễn mối liên hệ này bằng một phương trình để ước tính mức tiết kiệm nhiên liệu.
+
+Kết quả ở Chương~\ref{chap:suy-luan} và Chương~\ref{chap:tuong-quan} cũng cho thấy cần kiểm tra điều kiện áp dụng của từng phương pháp. Cỡ mẫu lớn cho phép dùng xấp xỉ chuẩn đối với trung bình mẫu khi các điều kiện lấy mẫu được đáp ứng, nhưng riêng cỡ mẫu lớn chưa đủ để xác nhận phân phối chuẩn hai chiều của một cặp biến.
+
+\section{Hạn chế và hướng phát triển}\label{sec:ket-luan-han-che-va-huong-phat-trien}
+\textbf{a) Hạn chế của nghiên cứu}\par\nopagebreak[4]
+\textit{Phạm vi dữ liệu.} Bộ dữ liệu Auto MPG gồm các mẫu xe từ đời 1970 đến 1982. Công nghệ động cơ và thiết kế ô tô đã thay đổi theo thời gian, nên cần kiểm tra lại mức độ phù hợp của phương trình trước khi áp dụng cho các dòng xe hiện đại.
+
+\textit{Dữ liệu thiếu và tính đại diện của mẫu.} Sáu xe thiếu thông tin về công suất động cơ đã được loại khỏi phân tích để các mô hình cùng sử dụng một tập quan sát. Thông tin về quy trình thu thập dữ liệu chưa đủ để khẳng định mẫu được chọn ngẫu nhiên, các quan sát độc lập và mẫu đại diện cho toàn bộ các loại ô tô. Điều này hạn chế khả năng mở rộng kết luận từ mẫu ra tổng thể.
+
+\textit{Các giả thiết thống kê.} Kết quả kiểm định ở Chương~\ref{chap:suy-luan} cho thấy dữ liệu chưa ủng hộ giả thiết chuẩn hai chiều của các cặp biến ở Chương~\ref{chap:tuong-quan}. Trong hồi quy, giả thiết phân phối chuẩn áp dụng cho sai số. Kết quả phân tích phần dư ở mục~\ref{sec:hoi-quy-don-nhan-xet-cac-gia-thiet-hoi-quy} và mục~\ref{sec:hoi-quy-boi-danh-gia-cac-gia-thiet-hoi-quy} bước đầu ủng hộ giả thiết sai số có phân phối xấp xỉ chuẩn ở cả bốn mô hình.
+
+Độ cong và sự thay đổi độ phân tán trên các đồ thị phần dư cho thấy cần thận trọng với giả thiết tuyến tính và phương sai không đổi. Trong mô hình bội, tương quan mạnh giữa khối lượng và công suất cũng khiến việc diễn giải riêng từng hệ số khó hơn (mục~\ref{sec:wh-ket-luan}).
+
+\textit{Các biến trong mô hình và khả năng dự đoán.} Mô hình bội chỉ sử dụng khối lượng và công suất động cơ. Khoảng 29,36\% sự biến thiên của mức tiết kiệm nhiên liệu trong mẫu chưa được mô hình giải thích. Phần này có thể liên quan đến những đặc điểm khác của xe, dạng quan hệ chưa được mô tả đầy đủ hoặc các yếu tố ngẫu nhiên. Cả 392 quan sát đều đã được dùng để ước lượng và so sánh các mô hình nên độ chính xác khi dự đoán cho xe mới chưa được kiểm chứng.
+
+\newpage\textbf{b) Hướng phát triển}\par\nopagebreak[4]
+Từ những hạn chế trên, nghiên cứu có thể được tiếp tục theo các hướng sau.
+\begin{itemize}
+\item \textbf{Mở rộng phạm vi dữ liệu.} Thu thập thông tin về các mẫu xe thuộc nhiều giai đoạn, đặc biệt là xe hiện đại. Ghi rõ cách lựa chọn xe và điều kiện đo để đánh giá tính đại diện của mẫu.
+\item \textbf{Bổ sung biến giải thích.} Xem xét số xi lanh, năm của mẫu xe và thời gian tăng tốc để đánh giá phần biến thiên của mức tiết kiệm nhiên liệu mà từng thông số có thể giải thích thêm.
+\item \textbf{Kiểm tra các giả thiết thống kê.} Xem xét tính độc lập của các quan sát dựa trên cách thu thập dữ liệu. Tiếp tục phân tích phần dư để đánh giá dạng quan hệ tuyến tính và sự ổn định của phương sai sai số.
+\item \textbf{Đánh giá khả năng dự đoán trên dữ liệu mới.} So sánh giá trị dự đoán với giá trị thực tế trên những xe chưa được sử dụng để xây dựng mô hình.
+\end{itemize}
+Như vậy, có thể sử dụng các thông số kỹ thuật để ước tính quãng đường xe đi được với một gallon nhiên liệu trong phạm vi dữ liệu nghiên cứu. Khi chỉ biết một thông số, khối lượng xe cho kết quả phù hợp nhất trong ba mô hình đơn. Khi biết thêm công suất động cơ, mô hình bội cải thiện mức độ phù hợp và cho phép so sánh những xe có cùng khối lượng hoặc cùng công suất. Việc áp dụng kết quả cho các dòng xe khác cần thêm dữ liệu kiểm chứng.
