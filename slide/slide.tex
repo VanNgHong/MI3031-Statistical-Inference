@@ -1,0 +1,450 @@
+%% Slide báo cáo: Phân tích thống kê bộ dữ liệu Auto MPG
+%% Biên dịch: lualatex slide.tex (chạy 2-3 lượt) hoặc latexmk slide.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[
+  color=blue, font=lato, titlefont=avantgarde,
+  footerlogo=mark, bar=thin, titlepage=cover, sectionpage=panel,
+  numbering=fraction, progressbar=on, dateaddress=off,
+  logolayout=2, logo2image=fami-shield.png,
+  logo2vn={KHOA TOÁN - TIN}, logo2en={Faculty of Mathematics and Informatics},
+  logo2color=famiblue, logo2layout=1,
+  headerlogo=fami-shield.png, framebg=on, footermeta=on, footerdate={12/2026}
+]{source/beamerthemeHUST}
+\input{source/hust-setup}
+\graphicspath{{assets/}{hinh/}}
+
+\newcommand{\mpg}{\text{mpg}}
+\newcommand{\kl}[1]{\textcolor{hustalert}{\textbf{#1}}}   % nhấn kết quả
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\setlength{\leftmargini}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\setbeamerfont{block body alerted}{size=\small}
+%% Dùng chữ số Lato trong công thức cho khớp với phần chữ
+\DeclareSymbolFont{latonum}{TU}{\sfdefault}{m}{n}
+\SetSymbolFont{latonum}{bold}{TU}{\sfdefault}{b}{n}
+\AtBeginDocument{%
+\DeclareMathSymbol{0}{\mathalpha}{latonum}{"30}%
+\DeclareMathSymbol{1}{\mathalpha}{latonum}{"31}%
+\DeclareMathSymbol{2}{\mathalpha}{latonum}{"32}%
+\DeclareMathSymbol{3}{\mathalpha}{latonum}{"33}%
+\DeclareMathSymbol{4}{\mathalpha}{latonum}{"34}%
+\DeclareMathSymbol{5}{\mathalpha}{latonum}{"35}%
+\DeclareMathSymbol{6}{\mathalpha}{latonum}{"36}%
+\DeclareMathSymbol{7}{\mathalpha}{latonum}{"37}%
+\DeclareMathSymbol{8}{\mathalpha}{latonum}{"38}%
+\DeclareMathSymbol{9}{\mathalpha}{latonum}{"39}}
+
+\title[Phân tích thống kê bộ dữ liệu Auto MPG]{{\normalsize BÁO CÁO BÀI TẬP LỚN}\\[5pt] {\bfseries PHÂN TÍCH THỐNG KÊ\\BỘ DỮ LIỆU AUTO MPG}}
+\subtitle{Học phần Suy luận thống kê (MI3031), mã lớp 174388}
+\author[Thùy Duyên, Hồng Vân]{GVHD: PGS. TS. Nguyễn Thị Thu Thủy\\ Ngô Thị Thùy Duyên - 202419051\\ Nguyễn Hồng Vân - 202419119}
+\institute{Khoa Toán - Tin,\\Đại học Bách khoa Hà Nội}
+\date[12/2026]{Hà Nội, tháng 12 năm 2026}
+
+\begin{document}
+
+\hustsetup{slogantext={}}
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}[noprogressbar]{\husttoctitle}{\husttocsubtitle}
+  \tableofcontents[split=3,hideallsubsections]
+\end{frame}
+
+%% ================================================================== 1
+\section[Dữ liệu]{Bài toán và dữ liệu}
+\subsection{Câu hỏi nghiên cứu}
+\begin{frame}{Câu hỏi nghiên cứu}{Dựa vào thông số kỹ thuật, có ước tính được mức tiết kiệm nhiên liệu không?}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}
+      \textbf{Biến phụ thuộc}
+      \begin{itemize}
+        \item $Y$: \textbf{mpg}, số dặm xe đi được với một gallon nhiên liệu. Giá trị càng lớn, xe càng tiết kiệm.
+      \end{itemize}
+      \vskip 0.8em
+      \textbf{Ba biến giải thích}
+      \begin{itemize}
+        \item $D$: dung tích động cơ (in\textsuperscript{3})
+        \item $H$: công suất động cơ (hp)
+        \item $W$: khối lượng xe (lb)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Các bước phân tích}
+      \begin{hustsqlist}
+        \item Kiểm định phân phối, ước lượng và kiểm định trung bình của $D$, $H$, $W$
+        \item Đo tương quan của từng biến với mpg
+        \item Xây dựng ba mô hình hồi quy đơn
+        \item Kết hợp $W$ và $H$ trong mô hình hồi quy bội
+        \item So sánh bốn mô hình
+      \end{hustsqlist}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Bộ dữ liệu Auto MPG}
+\begin{frame}{Bộ dữ liệu Auto MPG}{Nguồn UCI, các mẫu xe đời 1970 đến 1982}
+  \begin{itemize}
+    \item Dữ liệu gốc có \textbf{398} quan sát. Loại \textbf{6} xe thiếu công suất (1,51\%), còn lại \kl{$n = 392$} xe.
+    \item Mọi phân tích đều dùng chung 392 xe này, nên các mô hình so sánh trực tiếp được với nhau.
+  \end{itemize}
+  \vskip 0.8em
+  \centering
+  \begin{tabularx}{0.86\textwidth}{l R R R}
+    \toprule
+    \textbf{Biến giải thích} & \textbf{Trung bình} $\bar x$ & \textbf{Phương sai} $s^2$ & \textbf{Độ lệch chuẩn} $s$ \\
+    \midrule
+    Dung tích $D$ (in\textsuperscript{3}) & 194,4120 & 10950,3676 & 104,6440 \\
+    Công suất $H$ (hp) & 104,4694 & 1481,5694 & 38,4912 \\
+    Khối lượng $W$ (lb) & 2977,5842 & 721484,7090 & 849,4026 \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+%% ================================================================== 2
+\section[Từng biến]{Suy luận về từng biến và tương quan}
+\subsection{Kiểm định phân phối chuẩn}
+\begin{frame}{Kiểm định phân phối chuẩn}{Kiểm định Chi-bình phương Pearson, mức ý nghĩa 5\%}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}
+      \small
+      $H_0$: $X$ có phân phối chuẩn
+      \[ \chi^2 = \sum_{i=1}^{k} \frac{(n_i - nP_i)^2}{nP_i} \sim \chi^2(k-r-1) \]
+      Với $k=9$ lớp và $r=2$ tham số ước lượng, bậc tự do là 6 và $W_\alpha = (12{,}5916; +\infty)$.
+      \vskip 0.4em
+      \begin{tabularx}{\linewidth}{l R r}
+        \toprule
+        \textbf{Biến} & $\chi^2_0$ & \textbf{Kết luận} \\
+        \midrule
+        Dung tích & 273,3422 & Bác bỏ $H_0$ \\
+        Công suất & 122,1999 & Bác bỏ $H_0$ \\
+        Khối lượng & 69,8558 & Bác bỏ $H_0$ \\
+        \bottomrule
+      \end{tabularx}
+      \vskip 0.4em
+      \kl{Bác bỏ giả thuyết phân phối chuẩn cho cả ba.}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{tan_so_khoi_luong}
+
+      {\scriptsize Khối lượng xe: tần số quan sát và tần số lý thuyết}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Ước lượng và kiểm định trung bình}
+\begin{frame}{Ước lượng và kiểm định giá trị trung bình}{Mẫu lớn, $n = 392 \ge 40$, nên dùng xấp xỉ chuẩn dù dữ liệu không chuẩn}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Khoảng tin cậy 95\%}
+      \[ \bar x - z_{\alpha/2}\frac{s}{\sqrt n} < \mu < \bar x + z_{\alpha/2}\frac{s}{\sqrt n} \]
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Kiểm định} $H_0\colon \mu = \mu_0$, $H_1\colon \mu \ne \mu_0$
+      \[ z_0 = \frac{\bar x - \mu_0}{s/\sqrt n}, \qquad |z_0| > 1{,}96 \text{ thì bác bỏ } H_0 \]
+    \end{column}
+  \end{columns}
+  \vskip 0.8em
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l R c r r r}
+    \toprule
+    \textbf{Biến} & $\bar x$ & \textbf{Khoảng tin cậy 95\%} & $\mu_0$ & $z_0$ & \textbf{Kết luận} \\
+    \midrule
+    Dung tích (in\textsuperscript{3}) & 194,4120 & (184,0530; 204,7710) & 200 & $-1{,}0573$ & Chưa bác bỏ $H_0$ \\
+    \rowcolor{hustmain!10}
+    Công suất (hp) & 104,4694 & (100,6590; 108,2797) & 100 & $\mathbf{2{,}2990}$ & \kl{Bác bỏ $H_0$} \\
+    Khối lượng (lb) & 2977,5842 & (2893,4992; 3061,6692) & 3000 & $-0{,}5225$ & Chưa bác bỏ $H_0$ \\
+    \bottomrule
+  \end{tabularx}
+  \vskip 0.8em
+  \raggedright
+  Hai cách cho cùng kết quả: chỉ khoảng tin cậy của công suất không chứa mốc $\mu_0$. Các mốc được chọn để minh họa.
+\end{frame}
+
+\subsection{Tương quan với mpg}
+\begin{frame}{Tương quan với mpg}{Cả ba thông số đều tương quan nghịch, mạnh nhất là khối lượng}
+  \centering
+  \includegraphics[width=0.85\textwidth]{phan_tan}
+  \vskip 0.2em
+  \small
+  \begin{itemize}
+    \item Xe nặng, dung tích lớn hoặc công suất cao thường đi được ít dặm hơn với một gallon.
+    \item Không kiểm định $H_0\colon \rho = 0$ vì thiếu căn cứ về phân phối chuẩn hai chiều. Ở đây $r$ chỉ mô tả 392 xe trong mẫu.
+  \end{itemize}
+\end{frame}
+
+%% ================================================================== 3
+\section[Hồi quy đơn]{Hồi quy tuyến tính đơn}
+\subsection{Mô hình và ước lượng hệ số}
+\begin{frame}{Ba mô hình hồi quy đơn}{Mô hình $Y = \beta_0 + \beta_1 x + \varepsilon$ với $\varepsilon \sim \mathrm{NID}(0, \sigma^2)$, ước lượng bằng bình phương nhỏ nhất}
+  \centering
+  \includegraphics[width=0.84\textwidth]{duong_hoi_quy}
+  \vskip 0.1em
+  \small
+  \begin{columns}[c]
+    \begin{column}{0.25\textwidth}
+      \[ \hat\beta_1 = \frac{S_{xy}}{S_{xx}} \]
+      \[ \hat\beta_0 = \bar y - \hat\beta_1 \bar x \]
+    \end{column}
+    \begin{column}{0.69\textwidth}
+      \begin{tabularx}{\linewidth}{l X r}
+        \toprule
+        \textbf{Biến} & \textbf{Phương trình hồi quy} & $R^2$ \\
+        \midrule
+        Dung tích & $\hat y = 35{,}120636 - 0{,}060051D$ & 0,6482 \\
+        Công suất & $\hat y = 39{,}935861 - 0{,}157845H$ & 0,6059 \\
+        \rowcolor{hustmain!10}
+        Khối lượng & $\hat y = 46{,}216525 - 0{,}007647W$ & \textbf{0,6926} \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Kiểm định ý nghĩa hồi quy}
+\begin{frame}{Kiểm định ý nghĩa hồi quy}{$H_0\colon \beta_1 = 0$, $H_1\colon \beta_1 \ne 0$, mức ý nghĩa 5\%, ba phương pháp}
+  \centering
+  \begin{tabularx}{\textwidth}{l R c R}
+    \toprule
+    & \textbf{Student} & \textbf{Khoảng tin cậy 95\% của} $\beta_1$ & \textbf{ANOVA} \\
+    \midrule
+    Tiêu chuẩn & $t_0 = \hat\beta_1 / se(\hat\beta_1)$ & $\hat\beta_1 \pm t_{\alpha/2,n-2}\, se(\hat\beta_1)$ & $f_0 = MSR/MSE$ \\
+    Bác bỏ $H_0$ khi & $|t_0| > 1{,}9661$ & không chứa 0 & $f_0 > 3{,}8654$ \\
+    \midrule
+    Dung tích & $-26{,}8082$ & $(-0{,}064455;\, -0{,}055647)$ & 718,6771 \\
+    Công suất & $-24{,}4891$ & $(-0{,}170517;\, -0{,}145172)$ & 599,7177 \\
+    Khối lượng & $-29{,}6451$ & $(-0{,}008155;\, -0{,}007140)$ & 878,8309 \\
+    \bottomrule
+  \end{tabularx}
+  \vskip 1em
+  \begin{block}{Kết luận}
+    Cả ba phương pháp đều bác bỏ $H_0$ ở cả ba mô hình. Nếu các giả thiết hồi quy được thỏa mãn, mỗi biến đều có ý nghĩa trong việc giải thích mpg.
+  \end{block}
+\end{frame}
+
+\subsection{Phân tích phần dư}
+\begin{frame}{Phân tích phần dư}{Đường thẳng chưa mô tả hết mối quan hệ, rõ nhất ở mô hình công suất}
+  \centering
+  \includegraphics[width=0.84\textwidth]{phan_du_don}
+  \vskip 0.1em
+  \small
+  \begin{itemize}
+    \item \textbf{Dạng cong:} phần dư dương ở hai đầu, âm ở giữa. Mô hình công suất có hình chữ U khá rõ.
+    \item \textbf{Phương sai:} phần dư phân tán rộng ở xe nhẹ và hẹp dần khi khối lượng tăng.
+    \item \textbf{Phân phối:} hơn 95\% phần dư chuẩn hóa nằm trong $(-2; 2)$, bước đầu ủng hộ sai số xấp xỉ chuẩn.
+  \end{itemize}
+\end{frame}
+
+\subsection{Khoảng tin cậy và dự đoán}
+\begin{frame}{Khoảng tin cậy và khoảng dự đoán}{Mô hình khối lượng tại $x_0 = 2803{,}5$ lb (trung vị mẫu), mức 95\%}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      Dự đoán điểm: $\hat y_0 = \mathbf{24{,}7772}$ mpg
+      \vskip 0.8em
+      \textbf{Trung bình của các xe cùng khối lượng}
+      \[ 24{,}3380 < \mu_{Y|x_0} < 25{,}2164 \]
+      \textbf{Một chiếc xe mới}
+      \[ 16{,}2475 < y_0 < 33{,}3069 \]
+      Khoảng dự đoán rộng hơn nhiều, vì còn tính cả biến thiên ngẫu nhiên của từng xe.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \includegraphics[width=\linewidth]{khoang_du_doan}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%% ================================================================== 4
+\section[Hồi quy bội]{Hồi quy tuyến tính bội}
+\subsection{Mô hình và ước lượng ma trận}
+\begin{frame}{Mô hình hồi quy bội}{Khi đã biết khối lượng, công suất giúp giải thích thêm bao nhiêu?}
+  \[ Y = \beta_0 + \beta_1 W + \beta_2 H + \varepsilon, \qquad n = 392,\; k = 2,\; p = 3 \]
+  Ước lượng bình phương nhỏ nhất dạng ma trận:
+  \[
+    \hat{\bm\beta} = (\bm X^\top \bm X)^{-1}\bm X^\top \bm y
+    = \begin{pmatrix} 392 & 1167213 & 40952\\ 1167213 & 3757575489 & 132989885\\ 40952 & 132989885 & 4857524 \end{pmatrix}^{-1}
+    \begin{pmatrix} 9190{,}8\\ 25209061{,}4\\ 868718{,}8 \end{pmatrix}
+  \]
+  \begin{block}{Phương trình hồi quy thực nghiệm}
+    \centering
+    $\hat y = 45{,}640211 - 0{,}00579416\,W - 0{,}04730286\,H$
+  \end{block}
+  \begin{itemize}
+    \item Cùng công suất, xe nặng hơn 100 lb có mpg trung bình thấp hơn khoảng \textbf{0,5794}.
+    \item Cùng khối lượng, xe mạnh hơn 10 hp có mpg trung bình thấp hơn khoảng \textbf{0,4730}.
+  \end{itemize}
+\end{frame}
+
+\subsection{Kiểm định mô hình và từng hệ số}
+\begin{frame}{Kiểm định chung của mô hình}{$H_0\colon \beta_1 = \beta_2 = 0$, $H_1$: có ít nhất một $\beta_j \ne 0$}
+  \centering
+  \begin{tabularx}{0.9\textwidth}{l R r r r}
+    \toprule
+    \textbf{Nguồn} & \textbf{Tổng bình phương} & \textbf{Bậc tự do} & \textbf{Bình phương TB} & $f_0$ \\
+    \midrule
+    Hồi quy & 16825,1480 & 2 & 8412,5740 & \textbf{467,9102} \\
+    Sai số & 6993,8454 & 389 & 17,9790 & \\
+    Tổng & 23818,9935 & 391 & & \\
+    \bottomrule
+  \end{tabularx}
+  \vskip 0.9em
+  \[ f_0 = \frac{MSR}{MSE} = 467{,}9102 \;>\; f_{0{,}05}(2, 389) = 3{,}0189 \]
+  \begin{block}{Kết luận}
+    Bác bỏ $H_0$ ở mức 5\%: ít nhất một trong hai biến có ý nghĩa. Muốn biết biến nào, cần kiểm định từng hệ số.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Kiểm định từng hệ số hồi quy}{$H_0\colon \beta_j = 0$, $H_1\colon \beta_j \ne 0$, miền bác bỏ $|t_0| > t_{0{,}025}(389) = 1{,}9661$}
+  \centering
+  \begin{tabularx}{0.94\textwidth}{l R R R r}
+    \toprule
+    \textbf{Hệ số} & \textbf{Ước lượng} & \textbf{Sai số chuẩn} & $t_0$ & \textbf{Kết luận} \\
+    \midrule
+    $\beta_0$ (hệ số chặn) & 45,640211 & 0,793196 & 57,5397 & Bác bỏ $H_0$ \\
+    \rowcolor{hustmain!10}
+    $\beta_1$ (khối lượng) & $-0{,}005794$ & 0,000502 & $\mathbf{-11{,}5346}$ & \kl{Bác bỏ $H_0$} \\
+    \rowcolor{hustmain!10}
+    $\beta_2$ (công suất) & $-0{,}047303$ & 0,011085 & $\mathbf{-4{,}2673}$ & \kl{Bác bỏ $H_0$} \\
+    \bottomrule
+  \end{tabularx}
+  \vskip 1em
+  \begin{block}{Cả hai biến đều có ý nghĩa thống kê ở mức 5\%, nếu các giả thiết hồi quy được thỏa mãn}
+    \begin{itemize}
+      \item Khối lượng có liên hệ tuyến tính với mpg khi giữ công suất cố định.
+      \item Công suất có liên hệ tuyến tính với mpg khi giữ khối lượng cố định.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\subsection{Mức độ phù hợp và phần dư}
+\begin{frame}{Hệ số xác định và tương quan bội}{Công suất giúp mô hình tốt hơn, nhưng mức cải thiện nhỏ}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \[ R^2 = \frac{SSR}{SST} = \mathbf{0{,}7064} \]
+      \[ R^2_{\text{adj}} = 1 - \frac{SSE/(n-p)}{SST/(n-1)} = \mathbf{0{,}7049} \]
+      \[ R = \sqrt{R^2} = \mathbf{0{,}8405} \]
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{tabularx}{\linewidth}{l R R R}
+        \toprule
+        & \textbf{Chỉ có $W$} & \textbf{$W$ và $H$} & \textbf{Thay đổi} \\
+        \midrule
+        $R^2$ & 0,692630 & 0,706375 & $+0{,}013745$ \\
+        $R^2_{\text{adj}}$ & 0,691842 & 0,704866 & $+0{,}013023$ \\
+        $SSE$ & 7321,2337 & 6993,8454 & $-327{,}3883$ \\
+        $MSE$ & 18,7724 & 17,9790 & $-0{,}7934$ \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+  \vskip 1.2em
+  \begin{itemize}
+    \item Khối lượng và công suất cùng giải thích \kl{70,64\%} biến thiên của mpg trong mẫu.
+    \item Thêm công suất chỉ tăng khoảng 1,37 điểm phần trăm, do phần lớn biến thiên đã được khối lượng giải thích.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Phần dư và đa cộng tuyến}{Thêm công suất vẫn chưa khắc phục được dạng cong của phần dư}
+  \centering
+  \includegraphics[width=0.84\textwidth]{phan_du_boi}
+  \vskip 0.1em
+  \small
+  \begin{itemize}
+    \item Có 375 trong 392 phần dư chuẩn hóa (95,66\%) nằm trong $(-2; 2)$, bước đầu ủng hộ sai số xấp xỉ chuẩn.
+    \item Phần dư vẫn cong và phân tán không đều, nên cần thận trọng khi suy rộng kết quả ra tổng thể.
+    \item $W$ và $H$ không có đa cộng tuyến hoàn hảo, nhưng tương quan mạnh: $r_{W,H} \approx 0{,}8645$.
+  \end{itemize}
+\end{frame}
+
+%% ================================================================== 5
+\section[Kết luận]{So sánh và kết luận}
+\subsection{So sánh bốn mô hình}
+\begin{frame}{So sánh bốn mô hình}{Mô hình bội phù hợp nhất với dữ liệu theo mọi tiêu chí}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \begin{tabularx}{\linewidth}{l R R R R}
+        \toprule
+        & $D$ & $H$ & $W$ & $W, H$ \\
+        \midrule
+        $SSE$ & 8378,82 & 9385,92 & 7321,23 & \textbf{6993,85} \\
+        $MSE$ & 21,4842 & 24,0665 & 18,7724 & \textbf{17,9790} \\
+        $s$ & 4,6351 & 4,9058 & 4,3327 & \textbf{4,2402} \\
+        $R^2$ & 0,6482 & 0,6059 & 0,6926 & \textbf{0,7064} \\
+        $R^2_{\text{adj}}$ & 0,6473 & 0,6049 & 0,6918 & \textbf{0,7049} \\
+        \bottomrule
+      \end{tabularx}
+      \vskip 1em
+      \begin{itemize}
+        \item Nếu chỉ dùng một biến, chọn \textbf{khối lượng}.
+        \item Nếu biết cả hai, dùng \textbf{mô hình bội}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \includegraphics[width=\linewidth]{so_sanh_r2}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Kết luận}
+\begin{frame}{Kết luận}{Có thể ước tính mpg từ thông số kỹ thuật, trong phạm vi dữ liệu nghiên cứu}
+  \begin{hustsqlist}
+    \item Giả thuyết phân phối chuẩn bị bác bỏ với cả dung tích, công suất và khối lượng. Công suất trung bình khác 100 hp ở mức ý nghĩa 5\%.
+    \item Cả ba thông số đều tương quan nghịch với mpg. Khối lượng có liên hệ mạnh nhất, $r = -0{,}8322$.
+    \item Trong mô hình bội, khối lượng và công suất đều có ý nghĩa thống kê ở mức 5\% nếu các giả thiết được thỏa mãn.
+    \item Mô hình phù hợp nhất giải thích được 70,64\% biến thiên của mpg:
+  \end{hustsqlist}
+  \vskip 0.5em
+  \begin{block}{Mô hình được chọn}
+    \centering
+    $\widehat{\mpg} = 45{,}640211 - 0{,}00579416 \cdot \text{khối lượng} - 0{,}04730286 \cdot \text{công suất}$
+  \end{block}
+  \vskip 0.2em
+  Ví dụ: xe nặng 2803,5 lb, công suất 93,5 hp được ước tính đi khoảng \kl{24,97 dặm/gallon}.
+\end{frame}
+
+\subsection{Hạn chế và hướng phát triển}
+\begin{frame}{Hạn chế và hướng phát triển}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Hạn chế}
+        \begin{itemize}
+          \item Xe đời 1970 đến 1982, chưa chắc phù hợp với xe hiện nay.
+          \item Chưa rõ cách chọn mẫu, nên chưa khẳng định được mẫu là ngẫu nhiên và đại diện.
+          \item Phần dư còn cong, phương sai chưa đều.
+          \item Chưa kiểm chứng trên xe ngoài mẫu.
+          \item Mối liên hệ tìm được chưa phải quan hệ nhân quả.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Hướng phát triển}
+        \begin{itemize}
+          \item Thu thập thêm dữ liệu, nhất là xe hiện đại.
+          \item Bổ sung số xi lanh, năm của mẫu xe, thời gian tăng tốc.
+          \item Kiểm tra kỹ hơn các giả thiết về dạng quan hệ, phương sai và tính độc lập.
+          \item Đánh giá dự đoán trên dữ liệu mới.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noprogressbar]{Tài liệu tham khảo}
+  \begin{enumerate}[label={[\arabic*]}]
+    \item UCI Machine Learning Repository. \emph{Auto MPG}, ID 9. \url{https://archive.ics.uci.edu/dataset/9/auto+mpg}
+    \item Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 2, Ước lượng tham số}.
+    \item Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 3, Kiểm định giả thuyết thống kê}.
+    \item Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 4, Hồi quy và tương quan}.
+  \end{enumerate}
+\end{frame}
+
+\begin{hustdarkframe}
+  \centering
+  \vspace*{0.2\paperheight}
+  {\Huge\bfseries\color{white} CẢM ƠN CÔ VÀ CÁC BẠN\\ĐÃ LẮNG NGHE!\par}
+  \vspace{1.5em}
+  {\large\color{white!85} Hỏi và đáp\par}
+\end{hustdarkframe}
+
+\end{document}
